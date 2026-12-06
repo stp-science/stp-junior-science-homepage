@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St Peter's Junior Science 2027</title>
+<style>
+  :root{
+    --navy:#14284b; --navy2:#1e3a68; --gold:#f2b632; --ink:#1d2433; --muted:#5d6678;
+    --bg:#f5f7fb; --card:#ffffff; --line:#e3e8f0;
+    --bio:#2e9e5b; --chem:#e0702a; --phys:#2f6fd6; --earth:#139a9a;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .bar{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;text-decoration:none;margin-right:auto}
+  .logo{width:38px;height:38px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:1.3rem}
+  nav{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0}
+  nav a{text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:.95rem;color:#dfe7f5}
+  nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+  nav a.active{background:var(--gold);color:var(--navy)}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy),#2b4f8a 60%,#3a6fb5);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(2rem,4.5vw,3.1rem);margin:0 0 10px;line-height:1.15}
+  .hero p{font-size:1.15rem;max-width:640px;color:#dbe6f7;margin:0 0 26px}
+  .hero .float{position:absolute;font-size:5rem;opacity:.13;user-select:none}
+  .yearpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:900px}
+  .yearbtn{background:#fff;color:var(--navy);border-radius:var(--radius);padding:18px;text-decoration:none;display:flex;align-items:center;gap:14px;font-weight:700;font-size:1.15rem;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .15s}
+  .yearbtn:hover{transform:translateY(-3px)}
+  .yearbtn .big{font-size:2rem}
+  .yearbtn small{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
+
+  main{padding:34px 0 60px}
+  h2{font-size:1.7rem;margin:0 0 6px;color:var(--navy)}
+  h3{margin:0}
+  .lead{color:var(--muted);margin:0 0 22px}
+  section.page{display:none}
+  section.page.show{display:block}
+
+  .notice{background:#fff8e6;border:1px solid #f5d98a;border-radius:var(--radius);padding:14px 18px;display:flex;gap:12px;align-items:flex-start;margin-bottom:26px}
+  .notice .ico{font-size:1.4rem}
+
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 2px 6px rgba(20,40,75,.05)}
+  .infocard{display:flex;gap:14px;align-items:center;text-decoration:none;transition:box-shadow .15s,transform .15s}
+  .infocard:hover{box-shadow:0 8px 20px rgba(20,40,75,.12);transform:translateY(-2px)}
+  .infocard .ico{font-size:1.8rem;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#eef3fb;flex:none}
+  .infocard b{display:block;color:var(--navy)}
+  .infocard span{color:var(--muted);font-size:.9rem}
+
+  .subhead{display:flex;align-items:center;gap:10px;margin:34px 0 14px}
+  .subhead h3{font-size:1.3rem;color:var(--navy)}
+  .pill{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+  .pill.now{background:#dff5e7;color:#1b7a42}
+  .pill.soon{background:#eceff4;color:#5d6678}
+  .pill.opt{background:#fff1d6;color:#9a6a00}
+
+  /* Topics */
+  .topic{border-radius:var(--radius);background:#fff;border:1px solid var(--line);margin-bottom:16px;overflow:hidden;border-left:8px solid var(--c)}
+  .topic summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .topic summary::-webkit-details-marker{display:none}
+  .topic .emoji{font-size:1.9rem}
+  .topic .tt{flex:1;min-width:200px}
+  .topic .tt h4{margin:0;font-size:1.2rem;color:var(--navy)}
+  .topic .tt .meta{color:var(--muted);font-size:.9rem}
+  .subj{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;background:var(--c)}
+  .chev{transition:transform .2s;font-size:1.2rem;color:var(--muted)}
+  details[open] .chev{transform:rotate(90deg)}
+  .tbody{padding:0 20px 20px}
+  .topbtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:9px 14px;border-radius:12px;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:#f8fafd;color:var(--navy)}
+  .btn:hover{background:#eef3fb;border-color:#c9d6ea}
+  .btn.primary{background:var(--c);border-color:var(--c);color:#fff}
+  .btn.primary:hover{filter:brightness(.95)}
+  .lessons{display:grid;gap:10px}
+  .lesson{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:12px;background:#f8fafd;border:1px solid var(--line);flex-wrap:wrap}
+  .lnum{flex:none;width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+  .lbody{flex:1;min-width:220px}
+  .lbody b{display:block;margin-bottom:6px}
+  .res{display:flex;flex-wrap:wrap;gap:8px}
+  .res a{font-size:.85rem;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+  .res a:hover{border-color:var(--c);color:var(--c)}
+
+  .topic.locked{border-left-color:#c5ccd8;background:#fbfcfe}
+  .topic.locked summary{cursor:default}
+  .topic.locked .emoji{filter:grayscale(1);opacity:.6}
+  .topic.locked .tt h4{color:#6b7385}
+  .lockmsg{display:flex;align-items:center;gap:8px;font-weight:700;color:#6b7385;font-size:.9rem;background:#eef1f6;padding:6px 12px;border-radius:999px}
+
+  .assess{width:100%;border-collapse:collapse;font-size:.95rem}
+  .assess th,.assess td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  .assess th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+  .assess tr.t1 td{background:#f2fbf5}
+  .tablewrap{overflow-x:auto}
+
+  .intro{margin:0 0 14px;font-size:1rem}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 18px}
+  .steps div{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:.9rem;color:var(--muted)}
+  .steps b{display:block;color:var(--navy);margin-bottom:4px;font-size:.95rem}
+  .lh{margin:0 0 10px;font-size:1rem;color:var(--navy)}
+  /* Enrichment */
+  .ecard{position:relative;overflow:hidden}
+  .ecard .eh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+  .ecard .eico{font-size:2rem;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+  .ecard h3{color:var(--navy);font-size:1.2rem}
+  .ecard .who{font-size:.85rem;color:var(--muted)}
+  .ecard ul{padding-left:20px;margin:10px 0}
+  .ecard .res{margin-top:12px}
+  .datebox{display:inline-block;background:var(--navy);color:#fff;border-radius:10px;padding:4px 10px;font-weight:700;font-size:.85rem;margin:2px 4px 2px 0}
+
+  /* Search */
+  .search{display:flex;gap:10px;margin:0 0 20px}
+  .search input{flex:1;padding:12px 16px;border-radius:12px;border:1px solid var(--line);font-size:1rem;background:#fff}
+  .search input:focus{outline:3px solid #c9dafc;border-color:#7ea4ea}
+  #results .lesson{background:#fff}
+
+  .help{display:grid;gap:12px}
+  .help .q{font-weight:700;color:var(--navy)}
+
+  footer{background:var(--navy);color:#c7d3e8;padding:26px 0;font-size:.9rem}
+  footer a{color:#fff}
+
+  @media (max-width:640px){
+    .bar{padding:6px 0}
+    nav a{padding:6px 10px;font-size:.88rem}
+    .hero{padding:36px 0 44px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><span class="logo">🔬</span> St Peter's Junior Science</a>
+    <nav id="nav">
+      <a href="#home" data-p="home">Home</a>
+      <a href="#y7" data-p="y7">Year 7</a>
+      <a href="#y8" data-p="y8">Year 8</a>
+      <a href="#y9" data-p="y9">Year 9</a>
+      <a href="#y10" data-p="y10">Year 10</a>
+      <a href="#enrich" data-p="enrich">Enrichment</a>
+      <a href="#help" data-p="help">Help</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <span class="float" style="top:20px;right:6%">⚛️</span>
+    <span class="float" style="bottom:10px;right:24%">🧪</span>
+    <span class="float" style="top:40%;right:40%">🌏</span>
+    <div class="wrap">
+      <h1>Kia ora, scientists! 👋</h1>
+      <p>Everything you need for Junior Science in 2027: lesson slides, worksheets, topic road maps, assessment dates and ways to take your science further.</p>
+      <div class="yearpick">
+        <a class="yearbtn" href="#y7"><span class="big">🧊</span><span>Year 7<small>States of Matter · Thermal Energy</small></span></a>
+        <a class="yearbtn" href="#y8"><span class="big">🧂</span><span>Year 8<small>Mixtures · Concentration</small></span></a>
+        <a class="yearbtn" href="#y9"><span class="big">⚛️</span><span>Year 9<small>Elements · Atomic Structure</small></span></a>
+        <a class="yearbtn" href="#y10"><span class="big">🔥</span><span>Year 10<small>Chemical Reactions</small></span></a>
+      </div>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="notice"><span class="ico">🔒</span><div><b>All resources are view-only.</b> You can read and download them, but you can't change the originals. Need to write on a worksheet? Open it, then choose <b>File → Make a copy</b> to get your own version in your Drive.</div></div>
+
+    <h2>Find a resource</h2>
+    <p class="lead">Type a word like <i>chromatography</i>, <i>atom</i> or <i>insulation</i>.</p>
+    <div class="search"><input id="q" type="search" placeholder="🔎 Search all Term 1 resources..." aria-label="Search resources"></div>
+    <div id="results" class="lessons"></div>
+
+    <div class="subhead"><h3>Practise</h3></div>
+    <div class="grid">
+      <div class="card">
+        <div class="eh" style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><span style="font-size:2rem">🔁</span><h3 style="color:var(--navy)">Retrieval Practice</h3></div>
+        <p>Short, regular quizzes help science stick. Choose your year group and one or more topics to get a random 10-question quiz. Try to answer each question from memory before you reveal the answer.</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://sites.google.com/stpeters.school.nz/stpetersscience/junior-science-retrieval-practice">🔁 Start retrieval practice</a>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>What's on this term</h3><span class="pill now">TERM 1</span></div>
+    <div class="grid g3" id="termsummary"></div>
+
+    <div class="subhead"><h3>Get involved</h3></div>
+    <div class="grid g3">
+      <a class="card infocard" href="#enrich"><span class="ico">🧫</span><div><b>Science Club</b><span>New in 2027 for Year 7 and 8, led by Year 9 students</span></div></a>
+      <a class="card infocard" href="#enrich"><span class="ico">🏆</span><div><b>Science Fair</b><span>Run your own investigation and enter the Waikato Science & Technology Fair</span></div></a>
+      <a class="card infocard" href="#enrich"><span class="ico">🚀</span><div><b>Rocket Club and JYPT</b><span>Build, launch, investigate and compete</span></div></a>
+    </div>
+  </main>
+</section>
+
+<!-- YEAR PAGES (built by script) -->
+<section class="page" id="p-y7"><main class="wrap" id="m-y7"></main></section>
+<section class="page" id="p-y8"><main class="wrap" id="m-y8"></main></section>
+<section class="page" id="p-y9"><main class="wrap" id="m-y9"></main></section>
+<section class="page" id="p-y10"><main class="wrap" id="m-y10"></main></section>
+
+<!-- ENRICHMENT -->
+<section class="page" id="p-enrich">
+  <main class="wrap">
+    <h2>🌟 Enrichment opportunities</h2>
+    <p class="lead">Love science? There's plenty to do outside class. Talk to your science teacher about anything on this page.</p>
+
+    <div class="grid g2">
+      <div class="card ecard">
+        <div class="eh"><span class="eico" style="background:#e3f5ea">🧫</span><div><h3>Science Club</h3><div class="who">Year 7 and 8 members · Year 9 leaders</div></div></div>
+        <p>Science Club starts in 2027. Do hands-on experiments, try out challenges and meet other students who love science. Year 9 students can apply to be Science Club leaders.</p>
+        <p><span class="datebox">Starts Term 1</span> Meeting day and room to be confirmed. Your teacher will let you know.</p>
+      </div>
+
+      <div class="card ecard">
+        <div class="eh"><span class="eico" style="background:#e6efff">🚀</span><div><h3>Rocket Club</h3><div class="who">Junior students</div></div></div>
+        <p>Rocket Club continues in 2027. Design, build and launch your own rockets, and use science to make them fly higher and further.</p>
+        <p><span class="datebox">Continues 2027</span> Ask your science teacher how to join.</p>
+      </div>
+
+      <div class="card ecard">
+        <div class="eh"><span class="eico" style="background:#fff1df">🏆</span><div><h3>Science Fair</h3><div class="who">All year levels · individuals or pairs</div></div></div>
+        <p>Plan and carry out your own investigation, or enter a scientific wall chart, observational drawing, photograph or video. Projects go on show at the St Peter's Science Fair, and the best go to the <b>Waikato Science & Technology Fair</b> in Hamilton.</p>
+        <ul>
+          <li>Information meeting: Term 1 (date to be confirmed)</li>
+          <li>Lab sessions after school to work on your project</li>
+          <li>Certificates, science badges and prizes to be won</li>
+        </ul>
+        <div class="res" data-c="#e0702a">
+          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1z4B_VXUbaYD4z9qq2WPxIjs1XfYClgDZ/view">📘 Science Fair handbook (2026 edition)</a>
+        </div>
+        <p class="who" style="margin-top:10px">The 2027 handbook and entry form are coming soon.</p>
+      </div>
+
+      <div class="card ecard">
+        <div class="eh"><span class="eico" style="background:#ece6ff">⚛️</span><div><h3>Junior Young Physicists' Tournament (JYPT)</h3><div class="who">Teams of 4–5 students</div></div></div>
+        <p>Work like a research team on open-ended physics problems, then present and defend your findings against other schools in "Physics Fights". 2027 problems include <i>Sliding Ice</i>, <i>Rebounding Capsule</i> and <i>Looping Pendulum</i>.</p>
+        <p><span class="datebox">Team entries due 19 March 2027</span><span class="datebox">Tournament 24–27 Sept 2027</span><br>Hosted by Wellington College, Wellington.</p>
+        <div class="res">
+          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1DxPd9aX8vA2hHm4Isrh6TEMnK3RIz9OE/view">📄 JYPT 2027 flyer</a>
+          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1SiQRlAKDMH8-uWl1A__etw8xsdDGIX0A/view">🧩 2027 problems</a>
+          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/18_gm4P8UTtwV3AaeTv5x3ZEf7UdBEhNU/view">📜 Regulations</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Explore more science online</h3></div>
+    <div class="grid g3">
+      <a class="card infocard" target="_blank" rel="noopener" href="https://www.sciencelearn.org.nz/"><span class="ico">🥝</span><div><b>Science Learning Hub</b><span>NZ science stories, activities and videos</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="https://phet.colorado.edu/"><span class="ico">🧲</span><div><b>PhET Simulations</b><span>Free interactive science simulations</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="https://www.curiousminds.nz/"><span class="ico">💡</span><div><b>Curious Minds</b><span>NZ science events and opportunities</span></div></a>
+    </div>
+  </main>
+</section>
+
+<!-- HELP -->
+<section class="page" id="p-help">
+  <main class="wrap">
+    <h2>❓ Help</h2>
+    <p class="lead">Quick answers to common questions.</p>
+    <div class="help">
+      <div class="card"><div class="q">A resource says "You need access".</div><p>Make sure you're signed in with your <b>St Peter's school Google account</b>. If it still won't open, tell your science teacher which resource it is.</p></div>
+      <div class="card"><div class="q">How do I write on a worksheet?</div><p>Resources are view-only so nobody can change them by accident. Open the worksheet, then choose <b>File → Make a copy</b> (Google Docs/Slides) or <b>Download</b> (Word, PowerPoint and PDF files). Your copy is yours to edit.</p></div>
+      <div class="card"><div class="q">Why are some topics "Coming soon"?</div><p>New topics unlock as we get to them during the year. Check back at the start of each term.</p></div>
+      <div class="card"><div class="q">What do the lesson numbers (LF1, LF2...) mean?</div><p>Each topic is split into <b>Learning Focuses</b>. LF1 is the first big idea, LF2 the next, and so on. Your topic <b>Road Map</b> shows how they fit together.</p></div>
+      <div class="card"><div class="q">What do I need for science?</div><p>A 2B8 (or similar) notebook, a pen, a ruler, a whiteboard marker and the graphic calculator you use in Maths.</p></div>
+    </div>
+  </main>
+</section>
+
+<footer>
+  <div class="wrap">St Peter's School Science Faculty · Junior Science 2027 · Resources are view-only and for St Peter's students.</div>
+</footer>
+
+<script>
+/* ---------- Links (all view-only) ---------- */
+const D  = id => `https://drive.google.com/file/d/${id}/view`;           // Word / PowerPoint / PDF: Drive viewer
+const GS = id => `https://docs.google.com/presentation/d/${id}/preview`;  // Google Slides: viewer only
+const GD = id => `https://docs.google.com/document/d/${id}/preview`;      // Google Docs: viewer only
+
+const SUBJ = {
+  Biology:  {c:'var(--bio)'},
+  Chemistry:{c:'var(--chem)'},
+  Physics:  {c:'var(--phys)'},
+  'Earth & Space':{c:'var(--earth)'}
+};
+
+/* r(type,label,id): s = slides, w = worksheet, p = practical, x = extra */
+const ICON = {s:'📊', w:'📝', p:'🧪', x:'📎'};
+const r = (k, label, url) => ({k, label, url});
+
+const YEARS = {
+ y7:{
+  name:'Year 7', emoji:'🧊',
+  info:{outline:D('14_gBBnY_7enLTuJriusDGXrfby_BK-fK'), calendar:D('1w7aBIwSGNxtt6BNSdunshb0LmJiWFYsw'), journey:D('1L3xyJgdQa0cTG80JS3RPSn8lgZF8Ivg7')},
+  topics:[
+   {name:'States of Matter and Particle Model', intro:'In this topic you will use the particle model to explain why solids, liquids and gases behave differently. You will explain melting, freezing, evaporating and condensing, investigate whether mass changes when something melts, and use particles to explain expansion and why water behaves strangely when it freezes.', subj:'Chemistry', emoji:'🧊', term:1, assess:'Extended writing · Term 1, Week 6 (10 March)',
+    road:D('10mvI3KT1r3N5EH3WU2pKt-wNlf_5IGq2'),
+    lessons:[
+     ['LF1','States of matter and the particle model',[r('s','Slides',GS('1q0oTr5t0YZk8GZ5-t0q__bUsVH5Y4bCpAdtDbs1kf9U'))]],
+     ['LF2','Explaining changes of state',[r('s','Slides',GS('1ziTpulzTmO3kXkZKkKUi_1R_D4G9STPDE6gc0ehnu-Q')), r('w','Student sheet',GD('1e2SyCE5R0SrtUfdK7Qf_F4SzNvQcEjm4udqSULlZCG4'))]],
+     ['LF3','Investigating melting and conserving mass',[r('s','Slides',GS('1yqhs_Dc0B3fppolPiz-y4MsGMN_NEcvL9GDCVDMI7po')), r('p','Practical sheet',GD('1-wWkXLw9SkGAnLRF7cpXQS08QBLiyI0HaiQGOvtz0PA'))]],
+     ['LF4','Explaining expansion and contraction',[r('s','Slides',GS('1vcEUZdpzvUNAowk-MzZ6MoKdsmQUhqhM8fZbmPOd3Hs')), r('w','Exit slips',GD('1263xIiiqsAz_xgruD2cIsLQN3uW2SyuSm2_dzE7OqG8'))]],
+     ['LF5','Explaining water freezing and applying the model',[r('s','Slides',GS('1797bzTB3FHN83vIsU0k6H5AoLR7t2dxM86ILj5RXqoU')), r('w','Student sheet',GD('13Ypj8x5R6HPMgEVg06i8l3chxT_bqsHIqC20H3jqci0'))]]
+    ]},
+   {name:'Thermal Energy', intro:'In this topic you will learn the difference between temperature and thermal energy, and how thermal energy moves from warmer places to cooler ones. You will test which materials make the best insulators and use evidence to choose the right material for a job.', subj:'Physics', emoji:'🌡️', term:1, assess:'Extended writing · Term 1, Week 10 (6 April)',
+    road:D('1EeVEr5ycq-Rw1qS_HnKzBREoGC0cHim2'),
+    lessons:[
+     ['LF1','Temperature and thermal energy',[r('s','Slides',D('1TFElkui5C-K7gfWiQM9KJWApeAU6ydxO')), r('w','Student resources',D('1cXh80KKbZSGXx59uYfycfWcI_KmurRhK'))]],
+     ['LF2','How thermal energy transfers',[r('s','Slides',D('1zpiNTJQK0UUKayS5NoYl7P4H8gbQQvEJ')), r('w','Student resources',D('1gotrga9WYzxyycXkQi1GZJVr8F3fSQRJ'))]],
+     ['LF3','Testing insulation',[r('s','Slides',D('1ZVuCAYV3naRlqZFG3rjFhWIJ_TLxNaXi')), r('p','Student resources',D('1r5-a1NxZngZL5AjD74dKTfVR5xcrDB7B'))]],
+     ['LF4','Choosing materials for a purpose',[r('s','Slides',D('10LdAbVMsEQJb18H1Tp2gb6-OI95nx2fN')), r('w','Student resources',D('1u80XNjEQdMzxuI-Dfc5uEW5Ym2WYMZdJ'))]]
+    ]},
+   {name:'Forces and Speed', subj:'Physics', emoji:'🏎️', term:2, assess:'Test · Term 2, Week 6'},
+   {name:'Cells and Organisation', subj:'Biology', emoji:'🦠', term:2, assess:'Test · Term 2, Week 9'},
+   {name:'Ecosystem Interactions', subj:'Biology', emoji:'🌿', term:3, assess:'Test · Term 3, Week 6'},
+   {name:'Survival Adaptations', subj:'Biology', emoji:'🦎', term:3, assess:'Extended writing · Term 3, Week 10'},
+   {name:'The Earth', subj:'Earth & Space', emoji:'🌏', term:4, assess:'Test · Term 4, Week 5'},
+   {name:'Material Properties', subj:'Chemistry', emoji:'🧱', term:4, optional:true, assess:'Test · if time allows'}
+  ],
+  assessments:[
+   ['States of Matter and Particle Model','Extended writing','Term 1, Week 6','10 March'],
+   ['Thermal Energy','Extended writing','Term 1, Week 10','6 April'],
+   ['Forces and Speed','Test','Term 2, Week 6','3 June'],
+   ['Cells and Organisation','Test','Term 2, Week 9','21 June'],
+   ['Ecosystem Interactions','Test','Term 3, Week 6','26 August'],
+   ['Survival Adaptations','Extended writing','Term 3, Week 10','22 September'],
+   ['The Earth','Test','Term 4, Week 5','12 November']
+  ]
+ },
+ y8:{
+  name:'Year 8', emoji:'🧂',
+  info:{outline:D('1j159eS0TCnAgjVmhC1Ef6qhqZX5Z8Kay'), calendar:D('1vmxc5Q8yYW2RDBJ5YLBQ4eRiC9w-5we1'), journey:D('1_95TZSD1redCzSw_RFHd9kACpXq1M1U9')},
+  topics:[
+   {name:'Mixtures', subj:'Chemistry', intro:'In this topic you will find out what mixtures are and how to separate them. You will use filtering, evaporation, distillation and chromatography, then plan the best order of steps to separate a tricky mixture such as sand and salt.', emoji:'🧂', term:1, assess:'Extended writing · Term 1, Week 5 (5 March)',
+    road:D('1odGV4QfFN8VUZS7EXOwNgABf51uhYJE4'),
+    lessons:[
+     ['LF1','Mixtures and separating insoluble components',[r('s','Slides',D('1o12ZK_M539-SSsw346ODx99YphJ-l2Oi')), r('p','Separating gravel, sand and water',D('1Pbe56n9wWCxyPbNZVa-Qk1leE1-EDM2H'))]],
+     ['LF2','Recovering a dissolved solid or solvent',[r('s','Slides',D('1KUfPjUt_AAt1W6MvGd9CS-NRC78EB-_3'))]],
+     ['LF3','Separating coloured substances',[r('s','Slides',D('1FX5akfBJHT-BpAUmhWBMh1swraUN1OOo')), r('p','Chromatography practical',D('1tc7rVecGyKsRVG-w6iF7bmd2uhyuefsc'))]],
+     ['LF4','Sequencing and evaluating separation',[r('s','Slides',D('1IvFuyJxN5cV1vhPlAr17EHHDJXko-N7_')), r('p','Separating sand and salt',D('1mKuqID-Sul8KUnrTveJtfJL58iMeTCoE'))]]
+    ]},
+   {name:'Concentration and Solubility', intro:'In this topic you will explore solutions: what concentration means, what happens when a solution is saturated, and how temperature changes how much will dissolve. You will grow crystals and investigate what makes things dissolve faster.', subj:'Chemistry', emoji:'🥤', term:1, assess:'Test · Term 1, Week 10 (7 April)',
+    road:D('16u3xd9AVYg3IOaoAW5kWR7USE4cBNAV3'),
+    lessons:[
+     ['LF1','Solutions and concentration',[r('s','Slides',D('16gwzQT7bOuiuBzbnMgpGEYYhCs4hIk7Q')), r('w','Making solutions worksheet',D('1T1FKLxFuOfnT8Pyf4bGcXcUHr26PBZeV'))]],
+     ['LF2','Saturation and solubility',[r('s','Slides',D('1duy09dq3XAvII8sMt4vAVoUCnUsgRKpN'))]],
+     ['LF3','Temperature and solubility',[r('s','Slides',D('1V49yvmB66CtBTZIxx8AG9lP1Cf0DL3Ym'))]],
+     ['LF4','Crystals and gases',[r('s','Slides',D('1lKI0007XQdvo9pdkUP-WNbVVUu1aZqUt'))]],
+     ['LF5','Dissolving rate and solubility',[r('s','Slides',D('1nDdC5rBmpLfhzZ59a4DrPQdrelk7Jf0h'))]]
+    ]},
+   {name:'Reproduction and Development', subj:'Biology', emoji:'🌸', term:2, assess:'Test · Term 2, Week 5'},
+   {name:'Adaptation and Evolution', subj:'Biology', emoji:'🦋', term:2, assess:'Extended writing · Term 2, Week 9'},
+   {name:'Forces and Motion', subj:'Physics', emoji:'🎢', term:3, assess:'Test · Term 3, Week 6'},
+   {name:'Behaviour of Light', subj:'Physics', emoji:'🔦', term:3, assess:'Extended writing · Term 3, Week 10'},
+   {name:'Earth, Moon and Sun', subj:'Earth & Space', emoji:'🌙', term:4, assess:'Extended writing · Term 4, Week 5'},
+   {name:'Digestive System', subj:'Biology', emoji:'🍎', term:4, optional:true, assess:'Test · if time allows'}
+  ],
+  assessments:[
+   ['Mixtures','Extended writing','Term 1, Week 5','5 March'],
+   ['Concentration and Solubility','Test','Term 1, Week 10','7 April'],
+   ['Reproduction and Development','Test','Term 2, Week 5','25 May'],
+   ['Adaptation and Evolution','Extended writing','Term 2, Week 9','22 June'],
+   ['Forces and Motion','Test','Term 3, Week 6','27 August'],
+   ['Behaviour of Light','Extended writing','Term 3, Week 10','23 September'],
+   ['Earth, Moon and Sun','Extended writing','Term 4, Week 5','11 November']
+  ]
+ },
+ y9:{
+  name:'Year 9', emoji:'⚛️',
+  info:{outline:D('1lknjf5uEWLX3FbfUZ8NeBIZxzAUMWcjT'), calendar:D('1Mn67Ayu6l76t-SuvAwEze9XMNL_jXBfX'), journey:D('1X4p6-hBBP3OM4QFUJ1N1lR0bbSRq5kt-')},
+  topics:[
+   {name:'Elements, Compounds and Periodic Table', intro:'In this topic you will learn about atoms, elements and their symbols, and how the periodic table is organised so we can make predictions. You will compare metals and non-metals, write formulas for compounds and think about where the elements we use come from.', subj:'Chemistry', emoji:'🧮', term:1, assess:'Test · Term 1, Week 5 (4 March)',
+    road:D('1xH_mN6i9DWnz-KgpODNnUoquUKw6NYJ0'),
+    lessons:[
+     ['LF1','Atoms, elements and symbols',[r('s','Slides',D('1BI1xwv9-5LMrg775cxGfW8xG6r62rcSj')), r('x','Periodic table',D('135geyaxFJZc42sceR5TBOdwO-fQo-biu'))]],
+     ['LF2','Periodic organisation and prediction',[r('s','Slides',D('1xpJA7DTWyiFgmC9QLU9VyJ1g-LMBeyli')), r('x','Atom structure cards and sorting mat',D('1yDlqaFlVUHcuEqub6iKD6A1rrqDaDdGE')), r('p','Metals vs non-metals investigation',D('1mU4LalDKMuRIHygrpe7aICQ1WbMF_NuT'))]],
+     ['LF3','Compounds, molecules and formulas',[r('s','Slides',D('1_sbSmlb5YEA3M_4Tpgfn2-qRuhdixcyW'))]],
+     ['LF4','Elements, supply and responsible decisions',[r('s','Slides',D('1iQnE_bLlh3aLtBAVj6OpY0dud001pycV')), r('x','Element sort cards (te reo Māori)',D('1r6bhtPDTg5h60AT6j8obCox__BiXhzwi'))]]
+    ]},
+   {name:'Atomic Structure and Chemical Bonding', intro:'In this topic you will see how evidence changed our model of the atom, build atoms from protons, neutrons and electrons, and use electron shells to explain how atoms form ionic and covalent bonds. You will name compounds and write their formulas.', subj:'Chemistry', emoji:'⚛️', term:1, assess:'Extended writing · Term 1, Week 10 (8 April)',
+    road:D('19dMzGcuFu4KTo82vDYL6NBZl9sK3tWyS'),
+    lessons:[
+     ['LF1','Atomic evidence and changing models',[r('s','Slides',GS('1imwaILahdwuQ8al8DPE2hOzimujM36wGJUTmMrfkrk4')), r('w','Mystery board worksheet',GD('1eeozniIYR1vQ4L2GyeF0iQoifZV4zmtw2sxDRrvzh1s'))]],
+     ['LF2','Subatomic structure and shells',[r('s','Slides',GS('16vHHBAb1fP4jHShONexEH0DypyLdoS0d5gymWNumE2Q')), r('w','Build an atom worksheet',GD('1Vz7oAF45tsO35DXsUFDxjGCqAN2-ZbykLPMJLIPcetA'))]],
+     ['LF3','Valence electrons, ions and ionic bonding',[r('s','Slides',GS('14f9iFgoX8PM3zeSjNXN-etxjlTqw-SqTzCiUf0x38EE')), r('w','Lattice, not molecules worksheet',GD('126fpAgx0C6Ygutl7UTIP_Uu3bZgHtAx40on6SBLqUXY'))]],
+     ['LF4','Covalent bonds and molecular formulas',[r('s','Slides',GS('1hVIX_85iaEOnn9h16120SzUhjimrilRwaMHHxFfJjJ4')), r('w','Comparing models worksheet',GD('1UsKwf6Zxk9Yt92i5FRTqV_M1EvSBnN1OGc3AIUKL6Ws'))]],
+     ['LF5','Names, formulas and scientific explanations',[r('s','Slides',GS('1UdbejiJ6_Sskpz9OMJ3jWOWHPhFUNEEJ3VT_ofN_e8Q'))]]
+    ]},
+   {name:'Solar System', subj:'Earth & Space', emoji:'🪐', term:2, assess:'Extended writing · Term 2, Week 5'},
+   {name:'Forces, Motion and Solid Pressure', subj:'Physics', emoji:'🏋️', term:2, assess:'Practical write-up · Term 2, Week 8'},
+   {name:'Electricity and Circuits', subj:'Physics', emoji:'💡', term:3, assess:'Test · Term 3, Week 6'},
+   {name:'Cell Structure', subj:'Biology', emoji:'🔬', term:3, assess:'Extended writing · Term 3, Week 10'},
+   {name:'Disease and Immunity', subj:'Biology', emoji:'🛡️', term:4, assess:'Extended writing · Term 4, Week 4'},
+   {name:'Cell Processes', subj:'Biology', emoji:'🧬', term:4, assess:'Test · Term 4, Week 8'}
+  ],
+  assessments:[
+   ['Elements, Compounds and Periodic Table','Test','Term 1, Week 5','4 March'],
+   ['Atomic Structure and Chemical Bonding','Extended writing','Term 1, Week 10','8 April'],
+   ['Solar System','Extended writing','Term 2, Week 5','26 May'],
+   ['Forces, Motion and Solid Pressure','Practical write-up','Term 2, Week 8','15 June'],
+   ['Electricity and Circuits','Test','Term 3, Week 6','25 August'],
+   ['Cell Structure','Extended writing','Term 3, Week 10','24 September'],
+   ['Disease and Immunity','Extended writing','Term 4, Week 4','4 November'],
+   ['Cell Processes','Test','Term 4, Week 8','30 November']
+  ]
+ },
+ y10:{
+  name:'Year 10', emoji:'🔥',
+  info:{outline:D('1LADuaDq14Qq7gDhKHI4kEysl04G8DD-d'), calendar:D('1M0VlJiIi6urxoiOzBSNNkWEt1fdGOHcs'), journey:D('11ycO-WE4IQhdNf3YmgFDH8bGbzph5rxo')},
+  topics:[
+   {name:'Chemical Reactions and Equations', intro:'In this topic you will write and balance equations and show that mass is conserved. You will investigate acids and bases, test for the gases produced in reactions, and explore combination, combustion, decomposition and neutralisation reactions. You will also plan and write up your own investigation.', subj:'Chemistry', emoji:'🔥', term:1, assess:'Practical write-up · Term 1, Week 6 (9 March)',
+    road:D('14VXkBKIrlz3o_bdLuh4UhzcGyF7uKhWE'),
+    lessons:[
+     ['LF1','Equations and conservation',[r('s','Slides',D('1dXq7GGBYGedaVC0WCKddh2rw9Ys5yCXD')), r('w','Reaction brief: balancing equations',D('1hxd92T6O65yp71VEgLKvlVzLEeGzJR1D')), r('p','Testing the mass claim',D('163ckCtz3rV6u8DaZbf6gZswwohsZgRe4'))]],
+     ['LF2','Acids, bases and safe choices',[r('s','Slides',D('1H7-oqYRanlLlPni_rZLAYdFH2G2BOSDG')), r('p','Testing pH practical record',D('1CycaJTql7CYo4eOUaSY5J9D47HgDWLjw'))]],
+     ['LF3','Identifying products and investigation',[r('s','Slides',D('1uxgd3cDHhqBBG24HVzsi6x-cgx4eB0KM')), r('p','Gas test evidence record',D('1C7jQ9laU6joXBj7xAl_Cu32vlhfPQDJW')), r('w','Planning check sheet',D('17xGmtunw6G5aSyjW0ppBs5FkHFQkRJBp')), r('w','Practice results worksheet',D('1U7J_9wKuCWvWDKkE50_awkzwMfhUh-54'))]],
+     ['Bridge','Chemical bonding (before LF4)',[r('s','Slides',D('1U4SZ2y58hGqx15mML9Hlpt58QOmf7cTt')), r('w','Chemical bonding practice',D('1x1NyZ7q044l19pmO3GvhNWSaGq1ZO4aG'))]],
+     ['LF4','Combination and new materials',[r('s','Slides',D('1p_eLWp7nbxkQLpCeYW36BW_Jtd-tEeJT')), r('w','Predict the product worksheet',D('1fkdbrtlebFA1MrE2sZkZHNsrX_wkGU39')), r('p','Magnesium and iron–sulfur evidence sheet',D('1LAe774-Z1tMrt6YQrZ60-61I1xtB8JG6')), r('x','Alan MacDiarmid case file',D('1Er48Up1Jt7rteNeBlsSWAi-_YZDLbRSX'))]],
+     ['LF5','Combustion and decomposition',[r('s','Slides',D('1bPKBUz3vqbBABHR_6QQ-CnfWg5nDR7GY')), r('p','Combustion practical evidence',D('10CdnbbLVzGWf7iO-kYSnaS9AhNsqbfL4'))]],
+     ['LF6','Neutralisation',[r('s','Slides',D('1_yZIVbiYzdV1U0HDCIhIBghhPr0nomFV')), r('p','Drop-by-drop neutralisation results',D('1g9e55bqjZCG2CTITVYCwlVQ347n9f4C1'))]]
+    ]},
+   {name:'Waves', subj:'Physics', emoji:'🌊', term:2, assess:'Extended writing · Term 2, Week 5'},
+   {name:'Determining Organism Traits', subj:'Biology', emoji:'🧬', term:2, assess:'Test · Term 2, Week 9'},
+   {name:'Nervous Control and Thermoregulation', subj:'Biology', emoji:'🧠', term:3, assess:'Practical write-up · Term 3, Week 4'},
+   {name:'Fluid Pressure and Buoyancy', subj:'Physics', emoji:'⚓', term:3, assess:'Test · Term 3, Week 10'},
+   {name:'Earth Systems, Water and Ecosystems', subj:'Earth & Space', emoji:'💧', term:4, assess:'Extended writing · Term 4, Week 6'},
+   {name:'Plate Tectonics', subj:'Earth & Space', emoji:'🌋', term:4, assess:'Extended writing · Term 4, Week 8'}
+  ],
+  assessments:[
+   ['Chemical Reactions and Equations','Practical write-up','Term 1, Week 6','9 March'],
+   ['Waves','Extended writing','Term 2, Week 5','28 May'],
+   ['Determining Organism Traits','Test','Term 2, Week 9','23 June'],
+   ['Nervous Control and Thermoregulation','Practical write-up','Term 3, Week 4','12 August'],
+   ['Fluid Pressure and Buoyancy','Test','Term 3, Week 10','22 September'],
+   ['Earth Systems, Water and Ecosystems','Extended writing','Term 4, Week 6','16 November'],
+   ['Plate Tectonics','Extended writing','Term 4, Week 8','2 December']
+  ]
+ }
+};
+
+/* ---------- Build year pages ---------- */
+const esc = s => s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const link = (url, label) => `<a target="_blank" rel="noopener" href="${url}">${label}</a>`;
+
+function lessonHTML(l, color, prefix=''){
+  const [num, title, res] = l;
+  return `<div class="lesson" style="--c:${color}">
+    <div class="lnum">${esc(num)}</div>
+    <div class="lbody"><b>${prefix}${esc(title)}</b>
+      <div class="res">${res.map(x => link(x.url, `${ICON[x.k]} ${esc(x.label)}`)).join('')}</div>
+    </div></div>`;
+}
+
+const endIcon = a => a.startsWith('Test') ? '✏️' : a.startsWith('Practical') ? '🧪' : '📖';
+const endText = a => a.startsWith('Test')
+  ? 'A test with shorter and longer answer questions to check your knowledge, how you apply it and how you explain it.'
+  : a.startsWith('Practical')
+  ? 'An individual practical write-up: method, results, analysis, conclusion, scientific explanation and evaluation.'
+  : "You'll get a scenario and write an extended response that links scientific ideas, using evidence and science vocabulary.";
+
+function buildYear(key){
+  const Y = YEARS[key];
+  const now = Y.topics.filter(t => t.term === 1);
+  const later = Y.topics.filter(t => t.term !== 1);
+  let h = `<h2>${Y.emoji} ${Y.name} Science</h2>
+    <p class="lead">Open a topic to find your lesson slides, worksheets and practical sheets.</p>
+    <div class="grid g3">
+      <a class="card infocard" target="_blank" rel="noopener" href="${Y.info.journey}"><span class="ico">🗺️</span><div><b>Learning Journey</b><span>Your whole year on one page</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="${Y.info.outline}"><span class="ico">📋</span><div><b>Course Outline</b><span>What you'll learn and how you're assessed</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="${Y.info.calendar}"><span class="ico">📅</span><div><b>Course Calendar</b><span>Week-by-week plan with assessments</span></div></a>
+    </div>
+
+    <div class="subhead"><h3>Term 1 topics</h3><span class="pill now">AVAILABLE NOW</span></div>`;
+
+  now.forEach((t, i) => {
+    const c = SUBJ[t.subj].c;
+    h += `<details class="topic" style="--c:${c}" ${i===0?'open':''}>
+      <summary><span class="emoji">${t.emoji}</span>
+        <div class="tt"><h4>${esc(t.name)}</h4><div class="meta">📝 ${esc(t.assess)}</div></div>
+        <span class="subj">${t.subj}</span><span class="chev">▶</span></summary>
+      <div class="tbody">
+        <p class="intro">${esc(t.intro||'')}</p>
+        <div class="topbtns"><a class="btn primary" target="_blank" rel="noopener" href="${t.road}">🗺️ Topic Road Map</a></div>
+        <div class="steps">
+          <div><b>🧠 Mid-topic quiz</b>About halfway through you'll do a short, low-pressure 15-question quiz. It shows what you remember and what to review.</div>
+          <div><b>${endIcon(t.assess)} End of topic</b>${endText(t.assess)}</div>
+          <div><b>💬 Feedback lesson</b>After the assessment you'll go over strengths and tricky bits, choose your next steps and improve your work.</div>
+        </div>
+        <h5 class="lh">Lessons</h5>
+        <div class="lessons">${t.lessons.map(l => lessonHTML(l, c)).join('')}</div>
+      </div></details>`;
+  });
+
+  h += `<div class="subhead"><h3>Later in the year</h3><span class="pill soon">COMING SOON</span></div>`;
+  later.forEach(t => {
+    h += `<div class="topic locked" style="--c:#c5ccd8">
+      <summary><span class="emoji">${t.emoji}</span>
+        <div class="tt"><h4>${esc(t.name)} ${t.optional?'<span class="pill opt">IF TIME ALLOWS</span>':''}</h4>
+        <div class="meta">${t.subj} · Term ${t.term} · ${esc(t.assess)}</div></div>
+        <span class="lockmsg">🔒 Coming soon</span></summary></div>`;
+  });
+
+  h += `<div class="subhead"><h3>Assessment dates</h3></div>
+    <div class="card tablewrap"><table class="assess">
+      <tr><th>Topic</th><th>Assessment</th><th>When</th><th>Date</th></tr>
+      ${Y.assessments.map(a => `<tr class="${a[2].startsWith('Term 1')?'t1':''}"><td>${esc(a[0])}</td><td>${esc(a[1])}</td><td>${esc(a[2])}</td><td>${esc(a[3])}</td></tr>`).join('')}
+    </table>
+    <p class="lead" style="margin:12px 0 0;font-size:.9rem">Dates are provisional. Your teacher will confirm them. Work is due by 4pm on the due date.</p></div>`;
+
+  document.getElementById('m-' + key).innerHTML = h;
+}
+Object.keys(YEARS).forEach(buildYear);
+
+/* ---------- Home: term summary ---------- */
+document.getElementById('termsummary').innerHTML = Object.entries(YEARS).map(([k, Y]) => {
+  const t1 = Y.topics.filter(t => t.term === 1);
+  return `<a class="card infocard" href="#${k}"><span class="ico">${Y.emoji}</span><div><b>${Y.name}</b>
+    <span>${t1.map(t => esc(t.name)).join(' · ')}</span></div></a>`;
+}).join('');
+
+/* ---------- Search ---------- */
+const INDEX = [];
+Object.entries(YEARS).forEach(([k, Y]) => Y.topics.filter(t => t.lessons).forEach(t =>
+  t.lessons.forEach(l => INDEX.push({k, Y, t, l, text:(Y.name+' '+t.name+' '+l[1]+' '+l[2].map(x=>x.label).join(' ')).toLowerCase()}))));
+
+const q = document.getElementById('q'), out = document.getElementById('results');
+q.addEventListener('input', () => {
+  const s = q.value.trim().toLowerCase();
+  if (s.length < 2) { out.innerHTML = ''; return; }
+  const words = s.split(/\s+/);
+  const hits = INDEX.filter(e => words.every(w => e.text.includes(w))).slice(0, 12);
+  out.innerHTML = hits.length
+    ? hits.map(e => lessonHTML(e.l, SUBJ[e.t.subj].c, `${e.Y.name} · ${e.t.name}: `)).join('')
+    : `<div class="card">No matches yet. Try a different word.</div>`;
+});
+
+/* ---------- Simple page routing ---------- */
+function show(){
+  const p = (location.hash || '#home').slice(1);
+  const id = document.getElementById('p-' + p) ? p : 'home';
+  document.querySelectorAll('section.page').forEach(s => s.classList.toggle('show', s.id === 'p-' + id));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.p === id));
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>
