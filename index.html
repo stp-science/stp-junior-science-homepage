@@ -3,240 +3,323 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1c0a10">
+<meta name="theme-color" content="#ffffff">
 <title>St Peter's Junior Science 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    /* St Peter's palette */
-    --scarlet:#cf082b; --scarlet-d:#9d0621; --scarlet-l:#ff4d6a;
-    --stone:#ede8e3; --bluegrey:#82adbf; --teal:#365f72;
-    --ink:#ede8e3; --muted:#b9aeb0; --night:#12070b;
-    --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09); --line:rgba(237,232,227,.14);
-    /* subject colours, lifted to read on a dark background */
-    --bio:#4fc985; --chem:#ff9b57; --phys:#79a9ff; --earth:#43cfcf;
-    --radius:22px;
-    --display:"Lilita One","Bricolage Grotesque",system-ui,sans-serif;
-    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  html{background:#12070b}
-  body{margin:0;position:relative;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;min-height:100vh;
-    background:
-      radial-gradient(1100px 700px at 85% -10%,rgba(207,8,43,.42),transparent 60%),
-      radial-gradient(900px 700px at -10% 40%,rgba(54,95,114,.45),transparent 60%),
-      radial-gradient(800px 600px at 60% 110%,rgba(157,6,33,.35),transparent 60%),
-      linear-gradient(180deg,#1c0a10 0%,var(--night) 55%,#0d0609 100%);
-    background-repeat:no-repeat;background-color:var(--night)}
-  a{color:inherit}
-  ::selection{background:var(--scarlet);color:#fff}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+:root{
+  /* St Peter's palette */
+  --scarlet:#cf082b; --scarlet-d:#9d0621; --stone:#ede8e3; --bluegrey:#82adbf; --teal:#365f72;
+  --fg:#141414; --bg:#fff; --muted:rgba(20,20,20,.62); --line:rgba(20,20,20,.16);
+  --pill:#f3efeb; --ease:cubic-bezier(.22,1,.36,1);
+  --bio:#2e9e5b; --chem:#e0702a; --phys:#2f6fd6; --earth:#139a9a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
+::selection{background:var(--scarlet);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+b{font-weight:700}
+.xs{font-size:12px;font-weight:500;letter-spacing:-.01em;line-height:1.4}
+.muted{color:var(--muted)}
+.wrap{width:100%;max-width:1400px;margin:0 auto;padding:0 20px}
 
-  /* Starfield behind everything */
-  .stars{position:absolute;inset:0;min-height:100%;pointer-events:none;z-index:0;opacity:.75;
-    background-image:
-      radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 72%,#fff,transparent),
-      radial-gradient(1.2px 1.2px at 46% 34%,#ffd9de,transparent),radial-gradient(1px 1px at 63% 12%,#fff,transparent),
-      radial-gradient(1.6px 1.6px at 78% 58%,#cfe4ee,transparent),radial-gradient(1px 1px at 90% 26%,#fff,transparent),
-      radial-gradient(1.2px 1.2px at 8% 88%,#fff,transparent),radial-gradient(1px 1px at 55% 90%,#ffd9de,transparent),
-      radial-gradient(1px 1px at 36% 50%,#fff,transparent),radial-gradient(1.3px 1.3px at 72% 82%,#fff,transparent);
-    background-size:520px 520px}
+/* Icons: one line-icon set, coloured by currentColor */
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.15em}
 
-  /* Frosted pill nav */
-  header{position:sticky;top:12px;z-index:30;padding:0 12px}
-  .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1120px;margin:12px auto 0;padding:8px 10px 8px 14px;
-    border-radius:999px;background:rgba(28,10,16,.55);border:1px solid var(--line);
-    -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 10px 40px rgba(0,0,0,.35)}
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.2rem;letter-spacing:.01em;text-decoration:none;margin-right:auto;color:var(--stone)}
-  .logo{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(207,8,43,.5))}
-  nav{display:flex;gap:4px;flex-wrap:wrap}
-  nav a{text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:.93rem;color:#d9cfd1;transition:background .2s,color .2s}
-  nav a:hover{background:rgba(255,255,255,.1);color:#fff}
-  nav a.active{background:linear-gradient(180deg,var(--scarlet-l),var(--scarlet));color:#fff;box-shadow:0 4px 16px rgba(207,8,43,.5)}
+/* ---------- Nav ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;gap:24px;padding:10px 20px;max-width:1400px;margin:0 auto}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;margin-right:auto;text-transform:uppercase}
+.brand img{width:30px;height:30px;object-fit:contain}
+nav{display:flex;gap:4px;align-items:center}
+nav a{font-size:13px;font-weight:500;padding:7px 14px;border-radius:100px;transition:color .3s,background .3s}
+nav a:hover{color:var(--scarlet)}
+nav a.active{background:var(--fg);color:#fff}
+.tz{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--scarlet);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.menu-btn{display:none;border:1px solid var(--fg);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:600}
 
-  /* Hero */
-  .hero{position:relative;overflow:hidden;padding:70px 0 120px;min-height:560px}
-  .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bluegrey);margin:0 0 18px;display:flex;align-items:center;gap:10px}
-  .eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
-  .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,8vw,5.8rem);line-height:.98;margin:0 0 20px;letter-spacing:.005em}
-  .hero h1 .wave{display:inline-block;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 70%}
-  .ch{display:inline-block;background:linear-gradient(180deg,#fff 0%,var(--stone) 35%,var(--scarlet-l) 75%,var(--scarlet) 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;animation:bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * 70ms)}
-  .hero p{font-size:1.18rem;max-width:620px;color:#e3d8da;margin:0 0 30px}
-  .yearpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:960px}
-  .yearbtn{position:relative;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--radius);text-decoration:none;font-family:var(--display);font-size:1.45rem;color:#fff;
-    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid var(--line);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
-  .yearbtn:hover{transform:translateY(-5px);border-color:rgba(255,77,106,.6);box-shadow:0 18px 40px rgba(207,8,43,.35)}
-  .yearbtn .big{font-size:2.2rem;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
-  .yearbtn small{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:500;color:var(--muted);font-size:.85rem;letter-spacing:0}
+/* ---------- Page frame ---------- */
+main{padding:110px 0 40px}
+section.page{display:none}
+section.page.show{display:block}
 
-  /* Hero decoration: drifting shapes, twinkles, planet horizon */
-  .deco{position:absolute;inset:0;pointer-events:none;z-index:0}
-  .drift{position:absolute;opacity:.9;animation:drift 14s ease-in-out infinite}
-  .drift.d2{animation-duration:18s;animation-delay:-4s}
-  .drift.d3{animation-duration:22s;animation-delay:-9s}
-  .tw{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(255,255,255,.7);animation:twinkle 3s ease-in-out infinite}
-  .horizon{position:absolute;left:50%;bottom:-1040px;width:1600px;height:1100px;transform:translateX(-50%);border-radius:50%;
-    background:radial-gradient(closest-side,#2a0d15 92%,transparent 100%);
-    box-shadow:0 -2px 0 rgba(255,77,106,.55),0 -20px 80px rgba(207,8,43,.45),inset 0 30px 60px rgba(130,173,191,.12)}
+/* Big headline with a scarlet bar and an orbiting electron */
+.hero-h{display:flex;align-items:center;gap:24px;overflow:hidden;padding-top:10px}
+.hero-h h1{font-weight:800;font-size:clamp(40px,10.5vw,160px);letter-spacing:-.06em;line-height:1;white-space:nowrap}
+.show .hero-h h1{animation:up 1.1s var(--ease) both}
+.show .hero-h h1:last-child{animation-delay:.08s}
+.hero-h .line{flex:1;min-width:40px;height:clamp(10px,1.6vw,24px);background:var(--scarlet);position:relative;transform-origin:left;animation:grow .9s var(--ease) .35s both}
+.orb{position:absolute;right:0;top:50%;width:clamp(32px,4.4vw,64px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:#fff;border:3px solid var(--scarlet)}
+.orb::before{content:"";position:absolute;inset:30%;border-radius:50%;background:var(--scarlet)}
+.orb::after{content:"";position:absolute;width:22%;aspect-ratio:1;border-radius:50%;background:var(--fg);top:-11%;left:39%;transform-origin:50% 277%;animation:spin 3s linear infinite}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+.lead{font-size:clamp(18px,2.3vw,32px);font-weight:600;letter-spacing:-.035em;line-height:1.35;text-indent:25%;margin:44px 0 0;max-width:1200px}
+.lead.plain{text-indent:0;font-size:clamp(17px,1.6vw,22px);font-weight:500;letter-spacing:-.02em;color:var(--muted);margin-top:28px}
+.show .fade{animation:fade 1s ease .3s both}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-  main{padding:34px 0 70px;position:relative;z-index:1}
-  h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);line-height:1.05;margin:10px 0 8px;color:#fff;letter-spacing:.01em}
-  h3{margin:0}
-  .lead{color:var(--muted);margin:0 0 24px;font-size:1.05rem}
-  section.page{display:none;position:relative;z-index:1}
-  section.page.show{display:block;animation:rise .45s ease both}
+/* Year cards (template feature cards) */
+.yeargrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:44px}
+.ycard{position:relative;height:clamp(240px,30vw,420px);overflow:hidden;display:block;color:#fff;isolation:isolate}
+.ycard .art{position:absolute;inset:0;transition:transform 1.2s var(--ease);z-index:-1}
+.ycard .art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px);background-size:22px 22px;mask-image:linear-gradient(120deg,transparent 20%,#000 90%);-webkit-mask-image:linear-gradient(120deg,transparent 20%,#000 90%)}
+.ycard:hover .art{transform:scale(1.05)}
+.ycard .big{position:absolute;right:8%;top:50%;width:42%;height:auto;max-height:70%;transform:translateY(-50%);stroke-width:.9;opacity:.95;animation:float 7s ease-in-out infinite}
+.ycard:nth-child(2) .big{animation-delay:-2s}.ycard:nth-child(3) .big{animation-delay:-4s}.ycard:nth-child(4) .big{animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(-50%) rotate(0)}50%{transform:translateY(-56%) rotate(4deg)}}
+.ycard .hrs{position:absolute;right:14px;top:12px}
+.ycard .num{position:absolute;left:14px;top:4px;font-weight:800;font-size:clamp(56px,8vw,120px);letter-spacing:-.06em;line-height:1}
+.ycard .cap{position:absolute;left:14px;bottom:12px;right:14px;font-size:clamp(16px,1.8vw,24px);font-weight:700;letter-spacing:-.04em;line-height:1.3}
+.ycard .cap span{font-weight:500;opacity:.85}
+.ycard .view{position:absolute;top:50%;left:50%;width:92px;height:92px;border-radius:50%;background:#fff;color:var(--fg);display:grid;place-items:center;font-size:12px;font-weight:700;transform:translate(-50%,-50%) scale(0);transition:transform .5s var(--ease)}
+.ycard:hover .view,.ycard:focus-visible .view{transform:translate(-50%,-50%) scale(1)}
 
-  .notice{background:linear-gradient(135deg,rgba(207,8,43,.22),rgba(207,8,43,.06));border:1px solid rgba(255,77,106,.35);border-radius:var(--radius);padding:16px 20px;display:flex;gap:12px;align-items:flex-start;margin-bottom:34px}
-  .notice .ico{font-size:1.4rem}
-  .notice b{color:#fff}
+/* Section heads: "01  Practise" */
+main{counter-reset:sec}
+.subhead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin:88px 0 24px}
+.subhead::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);font-size:12px;font-weight:600;color:var(--scarlet);align-self:flex-start;min-width:24px}
+.subhead h3{font-size:clamp(28px,4vw,56px);font-weight:700;letter-spacing:-.05em;line-height:1;flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 12px;border-radius:100px;background:var(--pill);white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.now{color:var(--scarlet)}
+.pill.soon{color:var(--muted)}
+.pill.opt{color:#9a6a00;font-size:11px;padding:3px 9px;vertical-align:middle;margin-left:6px}
 
-  .grid{display:grid;gap:16px}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+/* Notice + search */
+.notice{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:44px;font-size:15px}
+.notice .i{font-size:22px;color:var(--scarlet);margin-top:1px}
+.search{position:relative;margin-top:8px}
+.search .i{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:28px;color:var(--muted)}
+.search input{width:100%;border:0;border-bottom:1px solid var(--line);height:72px;padding-left:44px;font:600 clamp(20px,2.4vw,32px)/1.2 Inter,sans-serif;letter-spacing:-.04em;outline:none;background:none;color:var(--fg)}
+.search input:focus{border-color:var(--scarlet)}
+.search input::placeholder{color:rgba(20,20,20,.35)}
+#results{margin-top:12px}
+#results:empty{border:0}
 
-  .card{background:linear-gradient(160deg,var(--glass2),var(--glass));border:1px solid var(--line);border-radius:var(--radius);padding:22px;
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-  .card b{color:#fff}
-  .infocard{display:flex;gap:14px;align-items:center;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
-  .infocard:hover{transform:translateY(-4px);border-color:rgba(255,77,106,.5);box-shadow:0 16px 36px rgba(207,8,43,.28)}
-  .infocard .ico{font-size:1.7rem;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;
-    background:radial-gradient(circle at 30% 25%,rgba(255,77,106,.45),rgba(157,6,33,.25));border:1px solid rgba(255,77,106,.3)}
-  .infocard b{display:block;font-size:1.02rem}
-  .infocard span{color:var(--muted);font-size:.9rem}
+/* Split layout (Practise) */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;align-items:start}
+.stat{font-weight:800;font-size:clamp(80px,10vw,140px);letter-spacing:-.06em;line-height:.85}
+.stat em{font-style:normal;color:var(--scarlet)}
+.sub{font-size:clamp(32px,4vw,64px);font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--muted);margin-top:14px}
+.split .lead{text-indent:0;margin:0 0 28px;font-size:clamp(18px,1.9vw,26px)}
+.big-link{display:inline-flex;align-items:center;gap:12px;position:relative;font-size:clamp(24px,3vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1.3;margin-top:24px}
+.big-link .i{color:var(--scarlet);stroke-width:2}
+.big-link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--scarlet);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.big-link:hover::after{transform:scaleX(1);transform-origin:left}
 
-  /* Section labels: "01 — Practise" */
-  main{counter-reset:sec}
-  .subhead{display:flex;align-items:center;gap:12px;margin:46px 0 16px;flex-wrap:wrap}
-  .subhead h3{font-family:var(--display);font-weight:400;font-size:1.65rem;color:#fff;letter-spacing:.01em}
-  .subhead::before{counter-increment:sec;content:counter(sec,decimal-leading-zero) " —";font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;color:var(--scarlet-l)}
-  .pill{display:inline-block;font-family:var(--mono);font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.12em;text-transform:uppercase}
-  .pill.now{background:rgba(79,201,133,.16);color:#7fe0a8;border:1px solid rgba(79,201,133,.4)}
-  .pill.soon{background:rgba(130,173,191,.14);color:var(--bluegrey);border:1px solid rgba(130,173,191,.35)}
-  .pill.opt{background:rgba(255,155,87,.15);color:#ffb784;border:1px solid rgba(255,155,87,.4);vertical-align:middle}
+/* Ruled rows (schedule style) */
+.sched{border-top:1px solid var(--line)}
+.sched-row{display:grid;grid-template-columns:140px 1fr auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:background .3s,padding .3s}
+a.sched-row:hover{background:var(--pill);padding-left:12px;padding-right:12px}
+.sched-row b{font-size:clamp(18px,1.8vw,24px);font-weight:700;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.sched-row b .i{color:var(--scarlet)}
+.sched-row p{font-size:clamp(15px,1.4vw,20px);font-weight:500;letter-spacing:-.03em;line-height:1.35}
+.sched-row .go{display:flex;align-items:center;gap:6px}
+.sched-row .go .i{font-size:16px;color:var(--scarlet)}
 
-  /* Buttons (template style) */
-  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.95rem;
-    background:linear-gradient(180deg,#fff,var(--stone));color:#2a0a12;border:0;box-shadow:0 6px 20px rgba(0,0,0,.3),inset 0 -2px 0 rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(207,8,43,.4)}
-  .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c));color:#140a0d}
-  .ghost{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--line)}
-  .ghost:hover{background:rgba(255,255,255,.14)}
+/* Arrows divider */
+.arrows{display:grid;grid-template-columns:1fr 1fr;margin-top:88px}
+.arrows>div{display:flex;align-items:center}
+.arrows .f1{justify-content:flex-end;padding-right:12px}.arrows .f2{padding-left:12px}.arrows .a2{justify-content:flex-end}
+.arrows .word{font-size:clamp(40px,6.5vw,96px);font-weight:800;letter-spacing:-.055em;line-height:1}
+.arrows svg{width:clamp(48px,6vw,96px);height:auto;fill:var(--scarlet)}
 
-  /* Topics */
-  .topic{border-radius:var(--radius);background:linear-gradient(160deg,var(--glass2),var(--glass));border:1px solid var(--line);margin-bottom:16px;overflow:hidden;position:relative;
-    box-shadow:inset 4px 0 0 var(--c),0 10px 30px rgba(0,0,0,.22);transition:border-color .25s,box-shadow .25s}
-  .topic:not(.locked):hover{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
-  .topic[open]{box-shadow:inset 4px 0 0 var(--c),0 18px 50px color-mix(in srgb,var(--c) 22%,transparent)}
-  .topic summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .topic summary::-webkit-details-marker{display:none}
-  .topic .emoji{font-size:2rem;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);flex:none}
-  .topic .tt{flex:1;min-width:200px}
-  .topic .tt h4{margin:0;font-family:var(--display);font-weight:400;font-size:1.35rem;color:#fff;letter-spacing:.01em}
-  .topic .tt .meta{color:var(--muted);font-size:.9rem}
-  .subj{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
-  .chev{transition:transform .25s;font-size:1rem;color:var(--muted)}
-  details[open] .chev{transform:rotate(90deg)}
-  .tbody{padding:0 22px 22px}
-  .topbtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-  .lessons{display:grid;gap:10px}
-  .lesson{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line);flex-wrap:wrap;transition:border-color .2s}
-  .lesson:hover{border-color:color-mix(in srgb,var(--c) 50%,transparent)}
-  .lnum{flex:none;width:46px;height:46px;border-radius:14px;background:var(--c);color:#140a0d;font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:.85rem;box-shadow:0 6px 18px color-mix(in srgb,var(--c) 35%,transparent)}
-  .lbody{flex:1;min-width:220px}
-  .lbody b{display:block;margin-bottom:8px;color:#fff}
-  .res{display:flex;flex-wrap:wrap;gap:8px}
-  .res a{font-size:.85rem;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);text-decoration:none;display:inline-flex;gap:6px;align-items:center;color:#eadfe1;transition:border-color .2s,color .2s,background .2s}
-  .res a:hover{border-color:var(--c,var(--scarlet-l));color:#fff;background:color-mix(in srgb,var(--c,var(--scarlet)) 20%,transparent)}
+/* Info tiles */
+.grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--pill);padding:22px}
+.infocard{position:relative;display:flex;flex-direction:column;gap:28px;min-height:170px;transition:background .35s,color .35s}
+.infocard .ico{font-size:30px;color:var(--scarlet);display:flex;transition:color .35s,transform .5s var(--ease)}
+.infocard::after{content:"↗";position:absolute;right:20px;top:16px;font-size:20px;transition:transform .4s var(--ease)}
+.infocard b{display:block;font-size:22px;letter-spacing:-.04em;line-height:1.2;margin-top:auto}
+.infocard span{display:block;font-size:14px;color:var(--muted);margin-top:4px;transition:color .35s}
+.infocard:hover{background:var(--fg);color:#fff}
+.infocard:hover .ico{color:#fff;transform:rotate(-8deg) scale(1.1)}
+.infocard:hover span{color:rgba(255,255,255,.7)}
+.infocard:hover::after{transform:translate(3px,-3px)}
 
-  .topic.locked{background:rgba(255,255,255,.03);box-shadow:inset 4px 0 0 rgba(197,204,216,.35)}
-  .topic.locked summary{cursor:default}
-  .topic.locked .emoji{filter:grayscale(1);opacity:.55;background:rgba(255,255,255,.05)}
-  .topic.locked .tt h4{color:#a99fa2}
-  .lockmsg{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#a99fa2;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+/* Topics */
+.topic{border-bottom:1px solid var(--line)}
+.topic:first-of-type{border-top:1px solid var(--line)}
+.topic summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topic summary::-webkit-details-marker{display:none}
+.topic .emoji{width:60px;height:60px;display:grid;place-items:center;font-size:30px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);flex:none;transition:transform .5s var(--ease)}
+.topic:not(.locked) summary:hover .emoji{transform:rotate(-6deg) scale(1.06)}
+.topic .tt{flex:1;min-width:200px}
+.topic .tt h4{font-size:clamp(22px,2.4vw,34px);font-weight:700;letter-spacing:-.045em;line-height:1.1}
+.topic .tt .meta{color:var(--muted);font-size:14px;margin-top:4px}
+.subj{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 12px;border-radius:100px;background:var(--pill)}
+.subj::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.chev{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:0;transition:transform .4s var(--ease),background .3s}
+.chev::before{content:"+";font-size:22px;font-weight:400;line-height:1}
+details[open] .chev{transform:rotate(45deg);background:var(--fg);color:#fff;border-color:var(--fg)}
+.tbody{padding:0 0 32px 78px}
+.intro{font-size:clamp(16px,1.4vw,20px);font-weight:500;letter-spacing:-.02em;margin-bottom:20px;max-width:900px}
+.topbtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:10px 18px;border-radius:100px;background:var(--fg);color:#fff;border:1px solid var(--fg);transition:background .3s,color .3s}
+.btn:hover{background:#fff;color:var(--fg)}
+.btn.primary{background:var(--scarlet);border-color:var(--scarlet)}
+.btn.primary:hover{background:#fff;color:var(--scarlet)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:28px}
+.steps div{border-top:2px solid var(--fg);padding-top:12px;font-size:14px;color:var(--muted)}
+.steps b{display:flex;align-items:center;gap:8px;color:var(--fg);font-size:16px;letter-spacing:-.02em;margin-bottom:4px}
+.steps b .i{color:var(--scarlet);font-size:18px}
+.lh{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.lessons{border-top:1px solid var(--line)}
+.lesson{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lnum{flex:none;min-width:52px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;padding-top:2px}
+.lnum::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.lbody{flex:1;min-width:220px}
+.lbody b{display:block;font-size:17px;letter-spacing:-.025em;margin-bottom:8px}
+.res{display:flex;flex-wrap:wrap;gap:6px}
+.res a{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:7px 13px;border-radius:100px;background:var(--pill);transition:background .3s,color .3s}
+.res a .i{font-size:15px;color:var(--c,var(--scarlet));transition:color .3s}
+.res a:hover{background:var(--fg);color:#fff}
+.res a:hover .i{color:#fff}
+.topic.locked summary{cursor:default}
+.topic.locked .emoji{color:#9aa0a8;background:#f3f4f6}
+.topic.locked .tt h4{color:rgba(20,20,20,.45)}
+.lockmsg{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:100px;border:1px solid var(--line)}
 
-  .assess{width:100%;border-collapse:collapse;font-size:.95rem}
-  .assess th,.assess td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
-  .assess th{color:var(--bluegrey);font-family:var(--mono);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em}
-  .assess tr.t1 td{background:rgba(207,8,43,.14)}
-  .assess tr.t1 td:first-child{box-shadow:inset 3px 0 0 var(--scarlet-l)}
-  .tablewrap{overflow-x:auto}
+/* Assessment table */
+.tablewrap{overflow-x:auto;background:none;padding:0}
+.assess{width:100%;border-collapse:collapse;font-size:15px}
+.assess th,.assess td{padding:14px 12px 14px 0;text-align:left;border-bottom:1px solid var(--line)}
+.assess th{font-size:12px;font-weight:600;color:var(--muted);border-top:1px solid var(--line)}
+.assess td:first-child{font-weight:600;letter-spacing:-.02em}
+.assess tr.t1 td:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--scarlet);margin-right:8px;vertical-align:middle;animation:blink 1s steps(2) infinite}
+.tablewrap .lead{text-indent:0;color:var(--muted);font-weight:500;letter-spacing:0}
 
-  .intro{margin:0 0 16px;font-size:1.02rem;color:#e3d8da}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 20px}
-  .steps div{background:rgba(0,0,0,.18);border:1px dashed rgba(237,232,227,.22);border-radius:16px;padding:14px;font-size:.9rem;color:var(--muted)}
-  .steps b{display:block;color:#fff;margin-bottom:4px;font-size:.95rem}
-  .lh{margin:0 0 10px;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bluegrey)}
+/* Enrichment */
+.ecard{background:none;border-top:2px solid var(--fg);padding:18px 0 8px}
+.ecard .eh{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.ecard .eico{width:56px;height:56px;display:grid;place-items:center;font-size:28px;color:#fff;background:var(--scarlet);flex:none;transition:transform .5s var(--ease)}
+.ecard:hover .eico{transform:rotate(-8deg)}
+.ecard h3{font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.045em;line-height:1.1}
+.ecard .who{font-size:13px;color:var(--muted)}
+.ecard p{margin-bottom:10px}
+.ecard ul{padding-left:20px;margin:10px 0}
+.ecard .res{margin-top:12px}
+.datebox{display:inline-block;background:var(--fg);color:#fff;border-radius:100px;padding:4px 12px;font-weight:600;font-size:12px;margin:2px 4px 2px 0}
 
-  /* Practise card */
-  .practise{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:28px;
-    background:radial-gradient(500px 220px at 0% 0%,rgba(207,8,43,.35),transparent 70%),linear-gradient(160deg,var(--glass2),var(--glass))}
-  .practise .orb{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;
-    background:radial-gradient(circle at 32% 28%,var(--scarlet-l),var(--scarlet) 55%,var(--scarlet-d));box-shadow:0 0 0 8px rgba(207,8,43,.15),0 14px 40px rgba(207,8,43,.5);animation:drift 9s ease-in-out infinite}
-  .practise h3{font-family:var(--display);font-weight:400;font-size:1.8rem;color:#fff;margin-bottom:6px}
-  .practise p{margin:0 0 16px;color:#e3d8da}
-  @media (max-width:560px){.practise{grid-template-columns:1fr}}
+/* Help */
+.help{border-top:1px solid var(--line)}
+.help .card{background:none;padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 40px}
+.help .q{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.04em;line-height:1.2}
+.help p{font-size:17px;letter-spacing:-.01em}
 
-  /* Enrichment */
-  .ecard{position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
-  .ecard:hover{transform:translateY(-3px);border-color:rgba(255,77,106,.4)}
-  .ecard .eh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-  .ecard .eico{font-size:2rem;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 25%,rgba(255,77,106,.45),rgba(157,6,33,.22))!important;border:1px solid rgba(255,77,106,.3)}
-  .ecard h3{font-family:var(--display);font-weight:400;color:#fff;font-size:1.35rem;letter-spacing:.01em}
-  .ecard .who{font-size:.85rem;color:var(--muted)}
-  .ecard p{color:#e3d8da}
-  .ecard ul{padding-left:20px;margin:10px 0;color:#e3d8da}
-  .ecard .res{margin-top:12px}
-  .datebox{display:inline-block;background:rgba(130,173,191,.16);border:1px solid rgba(130,173,191,.4);color:#cfe3ec;border-radius:999px;padding:4px 12px;font-family:var(--mono);font-weight:700;font-size:.72rem;letter-spacing:.06em;margin:2px 4px 2px 0}
+/* ---------- Footer ---------- */
+footer{padding:0 20px 20px;max-width:1400px;margin:60px auto 0}
+.f-top{border-top:1px solid var(--line);padding-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.f-top .big{font-size:clamp(28px,3.4vw,48px);font-weight:700;letter-spacing:-.05em;line-height:1.05;max-width:560px}
+.f-links{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.f-links a{display:block;font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-.04em;line-height:1.4;transition:color .3s}
+.f-links a:hover{color:var(--scarlet)}
+.f-bot{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin-top:120px;flex-wrap:wrap}
+.f-bot a:hover{color:var(--scarlet)}
 
-  /* Search */
-  .search{display:flex;gap:10px;margin:0 0 20px}
-  .search input{flex:1;padding:16px 22px;border-radius:999px;border:1px solid var(--line);font:inherit;font-size:1.05rem;color:#fff;background:rgba(255,255,255,.07);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  .search input::placeholder{color:#a99fa2}
-  .search input:focus{outline:none;border-color:var(--scarlet-l);box-shadow:0 0 0 4px rgba(207,8,43,.25)}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--scarlet);outline-offset:3px}
 
-  .help{display:grid;gap:12px}
-  .help .q{font-family:var(--display);font-weight:400;font-size:1.2rem;color:#fff;letter-spacing:.01em}
-  .help p{margin:6px 0 0;color:#e3d8da}
-
-  footer{position:relative;z-index:1;border-top:1px solid var(--line);color:var(--muted);padding:30px 0 40px;font-size:.88rem;font-family:var(--mono);letter-spacing:.02em;background:rgba(0,0,0,.25)}
-  footer a{color:#fff}
-
-  a:focus-visible,summary:focus-visible{outline:3px solid var(--scarlet-l);outline-offset:3px;border-radius:12px}
-
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
-  @keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(14px,-18px) rotate(6deg)}66%{transform:translate(-10px,10px) rotate(-5deg)}}
-  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-  @media (max-width:760px){
-    header{top:8px;padding:0 8px}
-    .bar{border-radius:24px;padding:10px 12px}
-    nav{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
-    nav::-webkit-scrollbar{display:none}
-    nav a{padding:7px 12px;font-size:.88rem;white-space:nowrap}
-    .hero{padding:44px 0 90px;min-height:0}
-    .deco .drift{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    html{scroll-behavior:auto}
-  }
+/* ---------- Tablet ---------- */
+@media (max-width:1100px){
+  .split{grid-template-columns:1fr;gap:32px}
+  .tbody{padding-left:0}
+}
+/* ---------- Phone ---------- */
+@media (max-width:809.98px){
+  header{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
+  .bar{gap:12px;padding:8px 16px}
+  .brand{font-size:16px}
+  .tz{display:none}
+  .menu-btn{display:block;position:relative;z-index:2}
+  nav{position:fixed;inset:0;background:#fff;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;padding:24px 16px 40px;
+    transform:translateY(-100%);transition:transform .7s var(--ease);z-index:1}
+  body.mm-open nav{transform:none}
+  nav a{font-size:36px;font-weight:700;letter-spacing:-.045em;padding:0;border-radius:0;line-height:1.25}
+  nav a.active{background:none;color:var(--scarlet)}
+  .brand{position:relative;z-index:2}
+  main{padding-top:84px}
+  .hero-h{gap:10px}
+  #p-home .hero-h h1{font-size:8.6vw}
+  .yeargrid{grid-template-columns:1fr}
+  .subhead{margin-top:64px}
+  .sched-row{grid-template-columns:96px 1fr}
+  .sched-row .go{display:none}
+  .help .card{grid-template-columns:1fr}
+  .f-top,.f-links{grid-template-columns:1fr}
+  .f-bot{margin-top:72px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<div class="stars" aria-hidden="true"></div>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-particles" viewBox="0 0 24 24"><circle cx="7.5" cy="8.5" r="3.2"/><circle cx="16.5" cy="8.5" r="3.2"/><circle cx="12" cy="16" r="3.2"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.8V4.5a2 2 0 0 0-4 0v10.3a4 4 0 1 0 4 0z"/><path d="M12 9v8"/><path d="M17 6h2M17 9h2"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.5-5.5"/><circle cx="12" cy="17" r="1.3"/><path d="M6.5 11.5l1 .8M12 7.5v1.2M17.5 11.5l-1 .8"/></symbol>
+  <symbol id="i-cell" viewBox="0 0 24 24"><path d="M12 3.5c5 0 8.5 3.5 8.5 8s-3 9-8.5 9-8.5-3.8-8.5-8.5S7 3.5 12 3.5z"/><circle cx="13" cy="11" r="3"/><circle cx="7.5" cy="14.5" r=".8"/><circle cx="16.5" cy="16" r=".8"/><circle cx="8.5" cy="8" r=".8"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5.5-13.5 15-14-.5 9.5-6 15-14 15"/><path d="M5 20l9-9"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4c-9 0-14 5-14 14"/><path d="M6 18c7.5 0 12.5-5 14-14"/><path d="M9.5 14.5h6M12 11h5"/><path d="M6 18l-2 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-bricks" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M12 9.7v4.6M6 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/></symbol>
+  <symbol id="i-beaker" viewBox="0 0 24 24"><path d="M5 3h14"/><path d="M6.5 3v15a3 3 0 0 0 3 3h5a3 3 0 0 0 3-3V3"/><path d="M6.5 12c2-1 3.5 1 5.5 0s3.5-1 5.5 0"/><circle cx="10" cy="16" r=".8"/><circle cx="14" cy="17.5" r=".8"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path d="M5.5 4h13l-1.6 16.5H7.1z"/><path d="M6.3 10h11.4"/><circle cx="10.5" cy="15" r="1"/><circle cx="13.8" cy="13" r=".7"/><path d="M14 4l2-2"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="2"/><path d="M12 6.5c0-2 1-3.5 2.5-3.5S16 5 14 6.5M12 6.5c0-2-1-3.5-2.5-3.5S8 5 10 6.5M14 8.5c2 0 3.5 1 3.5 2.3S15.5 12 14 10M10 8.5c-2 0-3.5 1-3.5 2.3S8.5 12 10 10"/><path d="M12 10.5V21M12 17c-2.5 0-4-1.5-4.5-3.5 2.5 0 4 1.5 4.5 3.5zM12 15c2.5 0 4-1.5 4.5-3"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><path d="M12 21v-8M12 13L6.5 7.5M12 16l5.5-5.5M12 13V5"/><circle cx="12" cy="4" r="1.6"/><circle cx="5.5" cy="6.5" r="1.6"/><circle cx="18.5" cy="9.5" r="1.6"/></symbol>
+  <symbol id="i-trajectory" viewBox="0 0 24 24"><path d="M3 20c2-9 7-14 15-14"/><path d="M15 3l3.5 3L15 9"/><circle cx="3.5" cy="20" r="1"/><path d="M7 20h14" stroke-dasharray="2 3"/></symbol>
+  <symbol id="i-prism" viewBox="0 0 24 24"><path d="M11 4l7 14H4z"/><path d="M1.5 13.5l6.5-1.5"/><path d="M14.5 11l7.5-3M15.5 13l6.5 0M16.5 15l5.5 3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/><path d="M17 3v3M15.5 4.5h3"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7.5C10 5.5 4.5 5.5 4.5 11.5c0 5 3 9.5 5.3 9.5 1 0 1.5-.5 2.2-.5s1.2.5 2.2.5c2.3 0 5.3-4.5 5.3-9.5 0-6-5.5-6-7.5-4z"/><path d="M12 7.5c0-2 .8-3.8 2.8-4.5"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><path d="M3 4h4v4H3zM17 4h4v4h-4zM3 8h18v8H3zM8 8v8M13 8v8M3 12h18M6 19h12"/></symbol>
+  <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+  <symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M6.3 10.2C3 11.4 1.3 13 2 14.3c1 1.8 6.4 1 12-1.8s9.2-6 8.2-7.8c-.6-1.2-3-1.2-6.2-.3"/><circle cx="19.5" cy="18.5" r="1"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1.3.8 2.4h6c0-1.1.2-1.8.8-2.4A6 6 0 0 0 12 3z"/><path d="M12 7.5l-1.5 3h3L12 13.5"/></symbol>
+  <symbol id="i-microscope" viewBox="0 0 24 24"><path d="M4 21h16M8 18h8"/><path d="M9.5 3.2l3 1.6-3.6 6.8-3-1.6z"/><path d="M10.5 11.5a5.5 5.5 0 0 1 5 6.5"/><path d="M12 18v3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-dna" viewBox="0 0 24 24"><path d="M7 3c0 5.5 10 6.5 10 12 0 2.5-1 4.5-2 6M17 3c0 5.5-10 6.5-10 12 0 2.5 1 4.5 2 6"/><path d="M8.5 6.5h7M10 12h4M8.5 17.5h7"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c1 4 6.5 6 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3 1.6-5 3-6.2 0 2.2 1.2 3.4 2.4 3.4 0-3.2-1.4-5.4 1.1-8.7z"/><path d="M12 20.5a2.5 2.5 0 0 1-2.5-2.5c0-1.7 2.5-3.5 2.5-3.5s2.5 1.8 2.5 3.5a2.5 2.5 0 0 1-2.5 2.5z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 8.5c3.3 0 3.3-3 6.7-3s3.3 3 6.6 3 3.4-3 6.7-3"/><path d="M2 14c3.3 0 3.3-3 6.7-3s3.3 3 6.6 3 3.4-3 6.7-3"/><path d="M2 19.5c3.3 0 3.3-3 6.7-3s3.3 3 6.6 3 3.4-3 6.7-3"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.5-1A3.2 3.2 0 0 0 3.8 8.5a3.3 3.3 0 0 0 .4 6A3.3 3.3 0 0 0 8 19.5a3 3 0 0 0 4 1.5z"/><path d="M12 5a3 3 0 0 1 5.5-1 3.2 3.2 0 0 1 2.7 4.5 3.3 3.3 0 0 1-.4 6 3.3 3.3 0 0 1-3.8 5A3 3 0 0 1 12 21z"/><path d="M12 5v16M8 10c1.5 0 2.5 1 2.5 2.5M16 10c-1.5 0-2.5 1-2.5 2.5"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10.5h8"/><path d="M4.5 13.5a7.5 7.5 0 0 0 15 0"/><path d="M3 15l1.5-1.5L6 15M18 15l1.5-1.5L21 15"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3s6.5 7.2 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.2 12 3 12 3z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-volcano" viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M4.5 20l5-9h5l5 9"/><path d="M9.5 11c1 1.2 1.8 1.2 2.5 0s1.5-1.2 2.5 0"/><path d="M12 8V3M8.5 7l-1.5-2.5M15.5 7l1.5-2.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 14.5v2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.5l3.5 3.5L17 9.5"/><path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/><path d="M7 21.5L3.5 18 7 14.5"/><path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 11.5l1.5 1.5 2.5-2.5M14 12h2M8.5 16.5h7"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></symbol>
+  <symbol id="i-slides" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20.5h8"/><path d="M7 12l3-3 2.5 2L16 7.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6.5v18h11V6.5z"/><path d="M14 3v3.5h3.5M9.5 11.5h5M9.5 15h5M9.5 18h3"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.8 18.6A1.6 1.6 0 0 0 6.2 21h11.6a1.6 1.6 0 0 0 1.4-2.4L14 9.5V3"/><path d="M7.2 15h9.6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7-7L14 4a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6L15.5 7"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5l-4-4L4 16z"/><path d="M13.5 6.5l4 4M14 20h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4.5z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5h6a3 3 0 0 1 3 3V20a2.3 2.3 0 0 0-2.3-2.3H3z"/><path d="M21 4.5h-6a3 3 0 0 0-3 3V20a2.3 2.3 0 0 1 2.3-2.3H21z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.7v.6M12 17.2v.1"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12.5 15.5L8.5 11.5C10 6 13.5 3.5 20.5 3.5c0 7-2.5 10.5-8 12z"/><path d="M8.5 11.5L4.5 12l2.5-4h4.5M12.5 15.5L12 19.5l4-2.5v-4.5"/><circle cx="15.5" cy="8.5" r="1.5"/><path d="M6 17c-1.5.5-2 2.5-2 3 .5 0 2.5-.5 3-2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5a3.5 3.5 0 0 0 3.7 4M16 6h3.5a3.5 3.5 0 0 1-3.7 4M12 13.5V17M8 20.5h8M9.5 17h5v3.5h-5z"/></symbol>
+  <symbol id="i-dish" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="9.5" ry="5.5"/><path d="M2.5 13v1.5c0 3 4.3 5.5 9.5 5.5s9.5-2.5 9.5-5.5V13"/><circle cx="9" cy="12" r="1.3"/><circle cx="14" cy="14" r="1"/><circle cx="14.5" cy="10.8" r=".6"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M5 3.5v8.5a7 7 0 0 0 14 0V3.5h-4.5V12a2.5 2.5 0 0 1-5 0V3.5z"/><path d="M5 8h4.5M14.5 8H19"/></symbol>
+  <symbol id="i-kiwi" viewBox="0 0 24 24"><path d="M4 13c0-4 3.5-6.5 8-6.5 3.5 0 6 2 6 5 0 3.5-3 6-7.5 6H8.5"/><path d="M18 11.5c1.5.5 3 1.8 4 4"/><circle cx="15.5" cy="10" r=".8" fill="currentColor"/><path d="M9 17.5l-1 3M12 17.5l.5 3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></symbol>
+</svg>
 <header>
   <div class="bar">
-    <a class="brand" href="#home"><img class="logo" src="https://stp-science.github.io/retrieval-starter-builder/stpeters-crest.webp" alt=""> St Peter's Junior Science</a>
+    <a class="brand" href="#home"><img src="https://stp-science.github.io/retrieval-starter-builder/stpeters-crest.webp" alt=""> St Peter's Science</a>
     <nav id="nav">
       <a href="#home" data-p="home">Home</a>
       <a href="#y7" data-p="y7">Year 7</a>
@@ -246,93 +329,107 @@
       <a href="#enrich" data-p="enrich">Enrichment</a>
       <a href="#help" data-p="help">Help</a>
     </nav>
+    <div class="tz xs"><span class="muted">Cambridge</span><i class="dot"></i><span id="clock">--:--</span></div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
   </div>
 </header>
 
+<main>
 <!-- HOME -->
 <section class="page" id="p-home">
-  <div class="hero">
-    <div class="deco" aria-hidden="true">
-      <svg class="drift" style="top:40px;right:7%" width="120" height="120" viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="54" ry="20" fill="none" stroke="#ff4d6a" stroke-width="3" opacity=".8"/><ellipse cx="60" cy="60" rx="54" ry="20" fill="none" stroke="#82adbf" stroke-width="3" transform="rotate(60 60 60)" opacity=".8"/><ellipse cx="60" cy="60" rx="54" ry="20" fill="none" stroke="#ede8e3" stroke-width="3" transform="rotate(120 60 60)" opacity=".7"/><circle cx="60" cy="60" r="10" fill="#cf082b"/></svg>
-      <svg class="drift d2" style="top:58%;right:20%" width="70" height="90" viewBox="0 0 70 90"><path d="M24 4h22M28 4v26L8 74a8 8 0 0 0 7 12h40a8 8 0 0 0 7-12L42 30V4" fill="rgba(130,173,191,.18)" stroke="#82adbf" stroke-width="3" stroke-linejoin="round"/><path d="M14 66h42l5 9a5 5 0 0 1-4 7H13a5 5 0 0 1-4-7z" fill="#cf082b" opacity=".85"/></svg>
-      <svg class="drift d3" style="top:22%;right:34%" width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="20" fill="#365f72"/><path d="M5 34c10 6 38 6 48-10" fill="none" stroke="#ede8e3" stroke-width="3" opacity=".7"/></svg>
-      <span class="tw" style="top:18%;left:52%"></span>
-      <span class="tw" style="top:64%;left:8%;animation-delay:-1s"></span>
-      <span class="tw" style="top:30%;right:4%;animation-delay:-2s"></span>
-      <span class="tw" style="top:78%;right:42%;animation-delay:-.5s"></span>
-      <div class="horizon"></div>
-    </div>
-    <div class="wrap">
-      <p class="eyebrow">Junior Science · 2027</p>
-      <h1><span class="split">Kia ora,</span><br><span class="split">scientists!</span> <span class="wave">👋</span></h1>
-      <p>Everything you need for Junior Science in 2027: lesson slides, worksheets, topic road maps, assessment dates and ways to take your science further.</p>
-      <div class="yearpick">
-        <a class="yearbtn" href="#y7"><span class="big">🧊</span><span>Year 7<small>States of Matter · Thermal Energy</small></span></a>
-        <a class="yearbtn" href="#y8"><span class="big">🧂</span><span>Year 8<small>Mixtures · Concentration</small></span></a>
-        <a class="yearbtn" href="#y9"><span class="big">⚛️</span><span>Year 9<small>Elements · Atomic Structure</small></span></a>
-        <a class="yearbtn" href="#y10"><span class="big">🔥</span><span>Year 10<small>Chemical Reactions</small></span></a>
-      </div>
-    </div>
-  </div>
-  <main class="wrap">
-    <div class="notice"><span class="ico">🔒</span><div><b>All resources are view-only.</b> You can read and download them, but you can't change the originals. Need to write on a worksheet? Open it, then choose <b>File → Make a copy</b> to get your own version in your Drive.</div></div>
+  <div class="wrap">
+    <div class="hero-h"><h1>JUNIOR</h1><div class="line"><span class="orb"></span></div><h1>SCIENCE</h1></div>
+    <div class="hero-meta xs muted fade"><span>St Peter's School · Years 7 to 10 · 2027</span><span id="greet">Kia ora</span></div>
+    <p class="lead fade">Kia ora, scientists! Everything you need for Junior Science in 2027: lesson slides, worksheets, topic road maps, assessment dates and ways to take your science further.</p>
 
-    <h2>Find a resource</h2>
-    <p class="lead">Type a word like <i>chromatography</i>, <i>atom</i> or <i>insulation</i>.</p>
-    <div class="search"><input id="q" type="search" placeholder="🔎 Search all Term 1 resources..." aria-label="Search resources"></div>
+    <div class="yeargrid fade">
+      <a class="ycard" href="#y7"><div class="art" style="background:radial-gradient(120% 90% at 80% 10%,#ef2347 0%,#cf082b 40%,#6e0417 100%)"></div>
+        <span class="num">07</span><span class="hrs xs">Term 1</span><svg class="i big" aria-hidden="true"><use href="#i-particles"/></svg>
+        <div class="view">Open</div><div class="cap">Year 7, <span>States of Matter · Thermal Energy</span></div></a>
+      <a class="ycard" href="#y8"><div class="art" style="background:radial-gradient(120% 90% at 80% 10%,#4f8199 0%,#365f72 45%,#152a35 100%)"></div>
+        <span class="num">08</span><span class="hrs xs">Term 1</span><svg class="i big" aria-hidden="true"><use href="#i-beaker"/></svg>
+        <div class="view">Open</div><div class="cap">Year 8, <span>Mixtures · Concentration</span></div></a>
+      <a class="ycard" href="#y9"><div class="art" style="background:radial-gradient(120% 90% at 80% 10%,#a9cad8 0%,#82adbf 40%,#3d6a7e 100%)"></div>
+        <span class="num">09</span><span class="hrs xs">Term 1</span><svg class="i big" aria-hidden="true"><use href="#i-atom"/></svg>
+        <div class="view">Open</div><div class="cap">Year 9, <span>Elements · Atomic Structure</span></div></a>
+      <a class="ycard" href="#y10"><div class="art" style="background:radial-gradient(90% 80% at 85% 15%,rgba(207,8,43,.75) 0%,transparent 60%),linear-gradient(160deg,#2a2a2a,#0b0b0b)"></div>
+        <span class="num">10</span><span class="hrs xs">Term 1</span><svg class="i big" aria-hidden="true"><use href="#i-flame"/></svg>
+        <div class="view">Open</div><div class="cap">Year 10, <span>Chemical Reactions</span></div></a>
+    </div>
+
+    <div class="notice"><svg class="i"><use href="#i-lock"/></svg><div><b>All resources are view-only.</b> You can read and download them, but you can't change the originals. Need to write on a worksheet? Open it, then choose <b>File → Make a copy</b> to get your own version in your Drive.</div></div>
+
+    <div class="subhead"><h3>Find a resource</h3></div>
+    <p class="xs muted">Type a word like <i>chromatography</i>, <i>atom</i> or <i>insulation</i>.</p>
+    <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search all Term 1 resources…" aria-label="Search resources"></div>
     <div id="results" class="lessons"></div>
 
     <div class="subhead"><h3>Practise</h3></div>
-    <div class="grid">
-      <div class="card practise">
-        <div class="orb" aria-hidden="true">🔁</div>
-        <div>
-          <h3>Retrieval Practice</h3>
-        <p>Short, regular quizzes help science stick. Choose your year, the topics you have learned and how many questions you want. Answer each one from memory, reveal the answer and mark how you did. Questions you miss come back first next time, so it is great for homework and revision.</p>
-        <a class="btn" target="_blank" rel="noopener" href="https://stp-science.github.io/retrieval-starter-builder/student/">🔁 Start retrieval practice</a>
+    <div class="split">
+      <div>
+        <div class="stat">Test<br><em>yourself</em></div>
+        <h2 class="sub">Retrieval practice</h2>
+      </div>
+      <div>
+        <p class="lead">Short, regular quizzes help science stick. Choose your year, the topics you have learned and how many questions you want. Answer each one from memory, reveal the answer and mark how you did. Questions you miss come back first next time, so it is great for homework and revision.</p>
+        <div class="sched">
+          <div class="sched-row"><b>01</b><p>Choose your year and the topics you've learned.</p><span class="xs muted">Set up</span></div>
+          <div class="sched-row"><b>02</b><p>Answer each question from memory.</p><span class="xs muted">Recall</span></div>
+          <div class="sched-row"><b>03</b><p>Reveal the answer and mark how you did.</p><span class="xs muted">Check</span></div>
+          <div class="sched-row"><b>04</b><p>Questions you miss come back first next time.</p><span class="xs muted">Repeat</span></div>
         </div>
+        <a class="big-link" target="_blank" rel="noopener" href="https://stp-science.github.io/retrieval-starter-builder/student/">Start retrieval practice <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
-    <div class="subhead"><h3>What's on this term</h3><span class="pill now">TERM 1</span></div>
-    <div class="grid g3" id="termsummary"></div>
+    <div class="subhead"><h3>What's on this term</h3><span class="pill now">Term 1</span></div>
+    <div class="sched" id="termsummary"></div>
+
+    <section class="arrows" aria-hidden="true">
+      <div class="f1"><p class="word">GET</p></div>
+      <div class="a1"><svg viewBox="0 0 95.917 95.845"><path d="M.005 95.845l95.912-.004-.014-20.399-61.041.005 60.95-60.959L81.386.062 20.403 61.046 20.408.005 0 0Z"/></svg></div>
+      <div class="a2"><svg viewBox="0 0 96.117 96.189"><path d="M96.117.005l-.005 96.184-20.456-.014.005-61.214-61.132 61.122L.063 81.617 61.219 20.461l-61.214.005L0 0Z"/></svg></div>
+      <div class="f2"><p class="word">INVOLVED</p></div>
+    </section>
 
     <div class="subhead"><h3>Get involved</h3></div>
     <div class="grid g3">
-      <a class="card infocard" href="#enrich"><span class="ico">🧫</span><div><b>Science Club</b><span>New in 2027 for Year 7 and 8, led by Year 9 students</span></div></a>
-      <a class="card infocard" href="#enrich"><span class="ico">🏆</span><div><b>Science Fair</b><span>Run your own investigation and enter the Waikato Science & Technology Fair</span></div></a>
-      <a class="card infocard" href="#enrich"><span class="ico">🚀</span><div><b>Rocket Club and JYPT</b><span>Build, launch, investigate and compete</span></div></a>
+      <a class="card infocard" href="#enrich"><span class="ico"><svg class="i"><use href="#i-dish"/></svg></span><div><b>Science Club</b><span>New in 2027 for Year 7 and 8, led by Year 9 students</span></div></a>
+      <a class="card infocard" href="#enrich"><span class="ico"><svg class="i"><use href="#i-trophy"/></svg></span><div><b>Science Fair</b><span>Run your own investigation and enter the Waikato Science & Technology Fair</span></div></a>
+      <a class="card infocard" href="#enrich"><span class="ico"><svg class="i"><use href="#i-rocket"/></svg></span><div><b>Rocket Club and JYPT</b><span>Build, launch, investigate and compete</span></div></a>
     </div>
-  </main>
+  </div>
 </section>
 
 <!-- YEAR PAGES (built by script) -->
-<section class="page" id="p-y7"><main class="wrap" id="m-y7"></main></section>
-<section class="page" id="p-y8"><main class="wrap" id="m-y8"></main></section>
-<section class="page" id="p-y9"><main class="wrap" id="m-y9"></main></section>
-<section class="page" id="p-y10"><main class="wrap" id="m-y10"></main></section>
+<section class="page" id="p-y7"><div class="wrap" id="m-y7"></div></section>
+<section class="page" id="p-y8"><div class="wrap" id="m-y8"></div></section>
+<section class="page" id="p-y9"><div class="wrap" id="m-y9"></div></section>
+<section class="page" id="p-y10"><div class="wrap" id="m-y10"></div></section>
 
 <!-- ENRICHMENT -->
 <section class="page" id="p-enrich">
-  <main class="wrap">
-    <h2>🌟 Enrichment opportunities</h2>
-    <p class="lead">Love science? There's plenty to do outside class. Talk to your science teacher about anything on this page.</p>
+  <div class="wrap">
+    <div class="hero-h"><h1>EXTRA</h1><div class="line"><span class="orb"></span></div></div>
+    <div class="hero-meta xs muted fade"><span>Enrichment opportunities</span><span>Clubs · Competitions · Fairs</span></div>
+    <p class="lead fade">Love science? There's plenty to do outside class. Talk to your science teacher about anything on this page.</p>
 
+    <div class="subhead"><h3>Clubs and competitions</h3></div>
     <div class="grid g2">
       <div class="card ecard">
-        <div class="eh"><span class="eico" style="background:#e3f5ea">🧫</span><div><h3>Science Club</h3><div class="who">Year 7 and 8 members · Year 9 leaders</div></div></div>
+        <div class="eh"><span class="eico"><svg class="i"><use href="#i-dish"/></svg></span><div><h3>Science Club</h3><div class="who">Year 7 and 8 members · Year 9 leaders</div></div></div>
         <p>Science Club starts in 2027. Do hands-on experiments, try out challenges and meet other students who love science. Year 9 students can apply to be Science Club leaders.</p>
         <p><span class="datebox">Starts Term 1</span> Meeting day and room to be confirmed. Your teacher will let you know.</p>
       </div>
 
       <div class="card ecard">
-        <div class="eh"><span class="eico" style="background:#e6efff">🚀</span><div><h3>Rocket Club</h3><div class="who">Junior students</div></div></div>
+        <div class="eh"><span class="eico"><svg class="i"><use href="#i-rocket"/></svg></span><div><h3>Rocket Club</h3><div class="who">Junior students</div></div></div>
         <p>Rocket Club continues in 2027. Design, build and launch your own rockets, and use science to make them fly higher and further.</p>
         <p><span class="datebox">Continues 2027</span> Ask your science teacher how to join.</p>
       </div>
 
       <div class="card ecard">
-        <div class="eh"><span class="eico" style="background:#fff1df">🏆</span><div><h3>Science Fair</h3><div class="who">All year levels · individuals or pairs</div></div></div>
+        <div class="eh"><span class="eico"><svg class="i"><use href="#i-trophy"/></svg></span><div><h3>Science Fair</h3><div class="who">All year levels · individuals or pairs</div></div></div>
         <p>Plan and carry out your own investigation, or enter a scientific wall chart, observational drawing, photograph or video. Projects go on show at the St Peter's Science Fair, and the best go to the <b>Waikato Science & Technology Fair</b> in Hamilton.</p>
         <ul>
           <li>Information meeting: Term 1 (date to be confirmed)</li>
@@ -340,37 +437,38 @@
           <li>Certificates, science badges and prizes to be won</li>
         </ul>
         <div class="res" data-c="#e0702a">
-          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1z4B_VXUbaYD4z9qq2WPxIjs1XfYClgDZ/view">📘 Science Fair handbook (2026 edition)</a>
+          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1z4B_VXUbaYD4z9qq2WPxIjs1XfYClgDZ/view"><svg class="i"><use href="#i-book"/></svg> Science Fair handbook (2026 edition)</a>
         </div>
         <p class="who" style="margin-top:10px">The 2027 handbook and entry form are coming soon.</p>
       </div>
 
       <div class="card ecard">
-        <div class="eh"><span class="eico" style="background:#ece6ff">⚛️</span><div><h3>Junior Young Physicists' Tournament (JYPT)</h3><div class="who">Teams of 4–5 students</div></div></div>
+        <div class="eh"><span class="eico"><svg class="i"><use href="#i-atom"/></svg></span><div><h3>Junior Young Physicists' Tournament (JYPT)</h3><div class="who">Teams of 4–5 students</div></div></div>
         <p>Work like a research team on open-ended physics problems, then present and defend your findings against other schools in "Physics Fights". 2027 problems include <i>Sliding Ice</i>, <i>Rebounding Capsule</i> and <i>Looping Pendulum</i>.</p>
         <p><span class="datebox">Team entries due 19 March 2027</span><span class="datebox">Tournament 24–27 Sept 2027</span><br>Hosted by Wellington College, Wellington.</p>
         <div class="res">
-          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1DxPd9aX8vA2hHm4Isrh6TEMnK3RIz9OE/view">📄 JYPT 2027 flyer</a>
-          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1SiQRlAKDMH8-uWl1A__etw8xsdDGIX0A/view">🧩 2027 problems</a>
-          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/18_gm4P8UTtwV3AaeTv5x3ZEf7UdBEhNU/view">📜 Regulations</a>
+          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1DxPd9aX8vA2hHm4Isrh6TEMnK3RIz9OE/view"><svg class="i"><use href="#i-doc"/></svg> JYPT 2027 flyer</a>
+          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1SiQRlAKDMH8-uWl1A__etw8xsdDGIX0A/view"><svg class="i"><use href="#i-help"/></svg> 2027 problems</a>
+          <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/18_gm4P8UTtwV3AaeTv5x3ZEf7UdBEhNU/view"><svg class="i"><use href="#i-clipboard"/></svg> Regulations</a>
         </div>
       </div>
     </div>
 
     <div class="subhead"><h3>Explore more science online</h3></div>
     <div class="grid g3">
-      <a class="card infocard" target="_blank" rel="noopener" href="https://www.sciencelearn.org.nz/"><span class="ico">🥝</span><div><b>Science Learning Hub</b><span>NZ science stories, activities and videos</span></div></a>
-      <a class="card infocard" target="_blank" rel="noopener" href="https://phet.colorado.edu/"><span class="ico">🧲</span><div><b>PhET Simulations</b><span>Free interactive science simulations</span></div></a>
-      <a class="card infocard" target="_blank" rel="noopener" href="https://www.curiousminds.nz/"><span class="ico">💡</span><div><b>Curious Minds</b><span>NZ science events and opportunities</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="https://www.sciencelearn.org.nz/"><span class="ico"><svg class="i"><use href="#i-kiwi"/></svg></span><div><b>Science Learning Hub</b><span>NZ science stories, activities and videos</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="https://phet.colorado.edu/"><span class="ico"><svg class="i"><use href="#i-magnet"/></svg></span><div><b>PhET Simulations</b><span>Free interactive science simulations</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="https://www.curiousminds.nz/"><span class="ico"><svg class="i"><use href="#i-bulb"/></svg></span><div><b>Curious Minds</b><span>NZ science events and opportunities</span></div></a>
     </div>
-  </main>
+  </div>
 </section>
-
 <!-- HELP -->
 <section class="page" id="p-help">
-  <main class="wrap">
-    <h2>❓ Help</h2>
-    <p class="lead">Quick answers to common questions.</p>
+  <div class="wrap">
+    <div class="hero-h"><h1>HELP</h1><div class="line"><span class="orb"></span></div></div>
+    <div class="hero-meta xs muted fade"><span>Common questions</span><span>Still stuck? Ask your teacher</span></div>
+    <p class="lead fade">Quick answers to common questions.</p>
+    <div class="subhead"><h3>Quick answers</h3></div>
     <div class="help">
       <div class="card"><div class="q">A resource says "You need access".</div><p>Make sure you're signed in with your <b>St Peter's school Google account</b>. If it still won't open, tell your science teacher which resource it is.</p></div>
       <div class="card"><div class="q">How do I write on a worksheet?</div><p>Resources are view-only so nobody can change them by accident. Open the worksheet, then choose <b>File → Make a copy</b> (Google Docs/Slides) or <b>Download</b> (Word, PowerPoint and PDF files). Your copy is yours to edit.</p></div>
@@ -378,21 +476,25 @@
       <div class="card"><div class="q">What do the lesson numbers (LF1, LF2...) mean?</div><p>Each topic is split into <b>Learning Focuses</b>. LF1 is the first big idea, LF2 the next, and so on. Your topic <b>Road Map</b> shows how they fit together.</p></div>
       <div class="card"><div class="q">What do I need for science?</div><p>A 2B8 (or similar) notebook, a pen, a ruler, a whiteboard marker and the graphic calculator you use in Maths.</p></div>
     </div>
-  </main>
+  </div>
 </section>
+</main>
 
 <footer>
-  <div class="wrap">St Peter's School Science Faculty · Junior Science 2027 · Resources are view-only and for St Peter's students.</div>
+  <div class="f-top">
+    <p class="big">Stuck on something? Ask your science teacher, or check the <a href="#help" style="color:var(--scarlet)">help page</a>.</p>
+    <div class="f-links">
+      <a href="#y7">Year 7</a><a href="#y8">Year 8</a><a href="#y9">Year 9</a><a href="#y10">Year 10</a>
+      <a href="#enrich">Enrichment</a><a href="https://stp-science.github.io/retrieval-starter-builder/student/" target="_blank" rel="noopener">Self-test ↗</a>
+    </div>
+  </div>
+  <div class="f-bot xs">
+    <div><p>© 2027 St Peter's School Science Faculty.</p><p class="muted">Resources are view-only and for St Peter's students.</p></div>
+    <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a>
+  </div>
 </footer>
 
 <script>
-/* ---------- Hero: letter-by-letter bob ---------- */
-document.querySelectorAll('.split').forEach(el => {
-  let i = 0;
-  el.setAttribute('aria-label', el.textContent);
-  el.innerHTML = [...el.textContent].map(c => c === ' ' ? ' ' : `<span class="ch" aria-hidden="true" style="--i:${i++}">${c}</span>`).join('');
-});
-
 /* ---------- Links (all view-only) ---------- */
 const D  = id => `https://drive.google.com/file/d/${id}/view`;           // Word / PowerPoint / PDF: Drive viewer
 const GS = id => `https://docs.google.com/presentation/d/${id}/preview`;  // Google Slides: viewer only
@@ -406,15 +508,16 @@ const SUBJ = {
 };
 
 /* r(type,label,id): s = slides, w = worksheet, p = practical, x = extra */
-const ICON = {s:'📊', w:'📝', p:'🧪', x:'📎'};
+const ICON = {s:'slides', w:'doc', p:'flask', x:'clip'};
+const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const r = (k, label, url) => ({k, label, url});
 
 const YEARS = {
  y7:{
-  name:'Year 7', emoji:'🧊',
+  name:'Year 7', emoji:'particles',
   info:{outline:D('14_gBBnY_7enLTuJriusDGXrfby_BK-fK'), calendar:D('1w7aBIwSGNxtt6BNSdunshb0LmJiWFYsw'), journey:D('1L3xyJgdQa0cTG80JS3RPSn8lgZF8Ivg7')},
   topics:[
-   {name:'States of Matter and Particle Model', intro:'In this topic you will use the particle model to explain why solids, liquids and gases behave differently. You will explain melting, freezing, evaporating and condensing, investigate whether mass changes when something melts, and use particles to explain expansion and why water behaves strangely when it freezes.', subj:'Chemistry', emoji:'🧊', term:1, assess:'Extended writing · Term 1, Week 6 (10 March)',
+   {name:'States of Matter and Particle Model', intro:'In this topic you will use the particle model to explain why solids, liquids and gases behave differently. You will explain melting, freezing, evaporating and condensing, investigate whether mass changes when something melts, and use particles to explain expansion and why water behaves strangely when it freezes.', subj:'Chemistry', emoji:'particles', term:1, assess:'Extended writing · Term 1, Week 6 (10 March)',
     road:D('10mvI3KT1r3N5EH3WU2pKt-wNlf_5IGq2'),
     lessons:[
      ['LF1','States of matter and the particle model',[r('s','Slides',GS('1q0oTr5t0YZk8GZ5-t0q__bUsVH5Y4bCpAdtDbs1kf9U'))]],
@@ -423,7 +526,7 @@ const YEARS = {
      ['LF4','Explaining expansion and contraction',[r('s','Slides',GS('1vcEUZdpzvUNAowk-MzZ6MoKdsmQUhqhM8fZbmPOd3Hs')), r('w','Exit slips',GD('1263xIiiqsAz_xgruD2cIsLQN3uW2SyuSm2_dzE7OqG8'))]],
      ['LF5','Explaining water freezing and applying the model',[r('s','Slides',GS('1797bzTB3FHN83vIsU0k6H5AoLR7t2dxM86ILj5RXqoU')), r('w','Student sheet',GD('13Ypj8x5R6HPMgEVg06i8l3chxT_bqsHIqC20H3jqci0'))]]
     ]},
-   {name:'Thermal Energy', intro:'In this topic you will learn the difference between temperature and thermal energy, and how thermal energy moves from warmer places to cooler ones. You will test which materials make the best insulators and use evidence to choose the right material for a job.', subj:'Physics', emoji:'🌡️', term:1, assess:'Extended writing · Term 1, Week 10 (6 April)',
+   {name:'Thermal Energy', intro:'In this topic you will learn the difference between temperature and thermal energy, and how thermal energy moves from warmer places to cooler ones. You will test which materials make the best insulators and use evidence to choose the right material for a job.', subj:'Physics', emoji:'thermo', term:1, assess:'Extended writing · Term 1, Week 10 (6 April)',
     road:D('1EeVEr5ycq-Rw1qS_HnKzBREoGC0cHim2'),
     lessons:[
      ['LF1','Temperature and thermal energy',[r('s','Slides',D('1TFElkui5C-K7gfWiQM9KJWApeAU6ydxO')), r('w','Student resources',D('1cXh80KKbZSGXx59uYfycfWcI_KmurRhK'))]],
@@ -431,12 +534,12 @@ const YEARS = {
      ['LF3','Testing insulation',[r('s','Slides',D('1ZVuCAYV3naRlqZFG3rjFhWIJ_TLxNaXi')), r('p','Student resources',D('1r5-a1NxZngZL5AjD74dKTfVR5xcrDB7B'))]],
      ['LF4','Choosing materials for a purpose',[r('s','Slides',D('10LdAbVMsEQJb18H1Tp2gb6-OI95nx2fN')), r('w','Student resources',D('1u80XNjEQdMzxuI-Dfc5uEW5Ym2WYMZdJ'))]]
     ]},
-   {name:'Forces and Speed', subj:'Physics', emoji:'🏎️', term:2, assess:'Test · Term 2, Week 6'},
-   {name:'Cells and Organisation', subj:'Biology', emoji:'🦠', term:2, assess:'Test · Term 2, Week 9'},
-   {name:'Ecosystem Interactions', subj:'Biology', emoji:'🌿', term:3, assess:'Test · Term 3, Week 6'},
-   {name:'Survival Adaptations', subj:'Biology', emoji:'🦎', term:3, assess:'Extended writing · Term 3, Week 10'},
-   {name:'The Earth', subj:'Earth & Space', emoji:'🌏', term:4, assess:'Test · Term 4, Week 5'},
-   {name:'Material Properties', subj:'Chemistry', emoji:'🧱', term:4, optional:true, assess:'Test · if time allows'}
+   {name:'Forces and Speed', subj:'Physics', emoji:'gauge', term:2, assess:'Test · Term 2, Week 6'},
+   {name:'Cells and Organisation', subj:'Biology', emoji:'cell', term:2, assess:'Test · Term 2, Week 9'},
+   {name:'Ecosystem Interactions', subj:'Biology', emoji:'leaf', term:3, assess:'Test · Term 3, Week 6'},
+   {name:'Survival Adaptations', subj:'Biology', emoji:'feather', term:3, assess:'Extended writing · Term 3, Week 10'},
+   {name:'The Earth', subj:'Earth & Space', emoji:'globe', term:4, assess:'Test · Term 4, Week 5'},
+   {name:'Material Properties', subj:'Chemistry', emoji:'bricks', term:4, optional:true, assess:'Test · if time allows'}
   ],
   assessments:[
    ['States of Matter and Particle Model','Extended writing','Term 1, Week 6','10 March'],
@@ -449,10 +552,10 @@ const YEARS = {
   ]
  },
  y8:{
-  name:'Year 8', emoji:'🧂',
+  name:'Year 8', emoji:'beaker',
   info:{outline:D('1j159eS0TCnAgjVmhC1Ef6qhqZX5Z8Kay'), calendar:D('1vmxc5Q8yYW2RDBJ5YLBQ4eRiC9w-5we1'), journey:D('1_95TZSD1redCzSw_RFHd9kACpXq1M1U9')},
   topics:[
-   {name:'Mixtures', subj:'Chemistry', intro:'In this topic you will find out what mixtures are and how to separate them. You will use filtering, evaporation, distillation and chromatography, then plan the best order of steps to separate a tricky mixture such as sand and salt.', emoji:'🧂', term:1, assess:'Extended writing · Term 1, Week 5 (5 March)',
+   {name:'Mixtures', subj:'Chemistry', intro:'In this topic you will find out what mixtures are and how to separate them. You will use filtering, evaporation, distillation and chromatography, then plan the best order of steps to separate a tricky mixture such as sand and salt.', emoji:'beaker', term:1, assess:'Extended writing · Term 1, Week 5 (5 March)',
     road:D('1odGV4QfFN8VUZS7EXOwNgABf51uhYJE4'),
     lessons:[
      ['LF1','Mixtures and separating insoluble components',[r('s','Slides',D('1o12ZK_M539-SSsw346ODx99YphJ-l2Oi')), r('p','Separating gravel, sand and water',D('1Pbe56n9wWCxyPbNZVa-Qk1leE1-EDM2H'))]],
@@ -460,7 +563,7 @@ const YEARS = {
      ['LF3','Separating coloured substances',[r('s','Slides',D('1FX5akfBJHT-BpAUmhWBMh1swraUN1OOo')), r('p','Chromatography practical',D('1tc7rVecGyKsRVG-w6iF7bmd2uhyuefsc'))]],
      ['LF4','Sequencing and evaluating separation',[r('s','Slides',D('1IvFuyJxN5cV1vhPlAr17EHHDJXko-N7_')), r('p','Separating sand and salt',D('1mKuqID-Sul8KUnrTveJtfJL58iMeTCoE'))]]
     ]},
-   {name:'Concentration and Solubility', intro:'In this topic you will explore solutions: what concentration means, what happens when a solution is saturated, and how temperature changes how much will dissolve. You will grow crystals and investigate what makes things dissolve faster.', subj:'Chemistry', emoji:'🥤', term:1, assess:'Test · Term 1, Week 10 (7 April)',
+   {name:'Concentration and Solubility', intro:'In this topic you will explore solutions: what concentration means, what happens when a solution is saturated, and how temperature changes how much will dissolve. You will grow crystals and investigate what makes things dissolve faster.', subj:'Chemistry', emoji:'glass', term:1, assess:'Test · Term 1, Week 10 (7 April)',
     road:D('16u3xd9AVYg3IOaoAW5kWR7USE4cBNAV3'),
     lessons:[
      ['LF1','Solutions and concentration',[r('s','Slides',D('16gwzQT7bOuiuBzbnMgpGEYYhCs4hIk7Q')), r('w','Making solutions worksheet',D('1T1FKLxFuOfnT8Pyf4bGcXcUHr26PBZeV'))]],
@@ -469,12 +572,12 @@ const YEARS = {
      ['LF4','Crystals and gases',[r('s','Slides',D('1lKI0007XQdvo9pdkUP-WNbVVUu1aZqUt'))]],
      ['LF5','Dissolving rate and solubility',[r('s','Slides',D('1nDdC5rBmpLfhzZ59a4DrPQdrelk7Jf0h'))]]
     ]},
-   {name:'Reproduction and Development', subj:'Biology', emoji:'🌸', term:2, assess:'Test · Term 2, Week 5'},
-   {name:'Adaptation and Evolution', subj:'Biology', emoji:'🦋', term:2, assess:'Extended writing · Term 2, Week 9'},
-   {name:'Forces and Motion', subj:'Physics', emoji:'🎢', term:3, assess:'Test · Term 3, Week 6'},
-   {name:'Behaviour of Light', subj:'Physics', emoji:'🔦', term:3, assess:'Extended writing · Term 3, Week 10'},
-   {name:'Earth, Moon and Sun', subj:'Earth & Space', emoji:'🌙', term:4, assess:'Extended writing · Term 4, Week 5'},
-   {name:'Digestive System', subj:'Biology', emoji:'🍎', term:4, optional:true, assess:'Test · if time allows'}
+   {name:'Reproduction and Development', subj:'Biology', emoji:'flower', term:2, assess:'Test · Term 2, Week 5'},
+   {name:'Adaptation and Evolution', subj:'Biology', emoji:'branch', term:2, assess:'Extended writing · Term 2, Week 9'},
+   {name:'Forces and Motion', subj:'Physics', emoji:'trajectory', term:3, assess:'Test · Term 3, Week 6'},
+   {name:'Behaviour of Light', subj:'Physics', emoji:'prism', term:3, assess:'Extended writing · Term 3, Week 10'},
+   {name:'Earth, Moon and Sun', subj:'Earth & Space', emoji:'moon', term:4, assess:'Extended writing · Term 4, Week 5'},
+   {name:'Digestive System', subj:'Biology', emoji:'apple', term:4, optional:true, assess:'Test · if time allows'}
   ],
   assessments:[
    ['Mixtures','Extended writing','Term 1, Week 5','5 March'],
@@ -487,10 +590,10 @@ const YEARS = {
   ]
  },
  y9:{
-  name:'Year 9', emoji:'⚛️',
+  name:'Year 9', emoji:'atom',
   info:{outline:D('1lknjf5uEWLX3FbfUZ8NeBIZxzAUMWcjT'), calendar:D('1Mn67Ayu6l76t-SuvAwEze9XMNL_jXBfX'), journey:D('1X4p6-hBBP3OM4QFUJ1N1lR0bbSRq5kt-')},
   topics:[
-   {name:'Elements, Compounds and Periodic Table', intro:'In this topic you will learn about atoms, elements and their symbols, and how the periodic table is organised so we can make predictions. You will compare metals and non-metals, write formulas for compounds and think about where the elements we use come from.', subj:'Chemistry', emoji:'🧮', term:1, assess:'Test · Term 1, Week 5 (4 March)',
+   {name:'Elements, Compounds and Periodic Table', intro:'In this topic you will learn about atoms, elements and their symbols, and how the periodic table is organised so we can make predictions. You will compare metals and non-metals, write formulas for compounds and think about where the elements we use come from.', subj:'Chemistry', emoji:'table', term:1, assess:'Test · Term 1, Week 5 (4 March)',
     road:D('1xH_mN6i9DWnz-KgpODNnUoquUKw6NYJ0'),
     lessons:[
      ['LF1','Atoms, elements and symbols',[r('s','Slides',D('1BI1xwv9-5LMrg775cxGfW8xG6r62rcSj')), r('x','Periodic table',D('135geyaxFJZc42sceR5TBOdwO-fQo-biu'))]],
@@ -498,7 +601,7 @@ const YEARS = {
      ['LF3','Compounds, molecules and formulas',[r('s','Slides',D('1_sbSmlb5YEA3M_4Tpgfn2-qRuhdixcyW'))]],
      ['LF4','Elements, supply and responsible decisions',[r('s','Slides',D('1iQnE_bLlh3aLtBAVj6OpY0dud001pycV')), r('x','Element sort cards (te reo Māori)',D('1r6bhtPDTg5h60AT6j8obCox__BiXhzwi'))]]
     ]},
-   {name:'Atomic Structure and Chemical Bonding', intro:'In this topic you will see how evidence changed our model of the atom, build atoms from protons, neutrons and electrons, and use electron shells to explain how atoms form ionic and covalent bonds. You will name compounds and write their formulas.', subj:'Chemistry', emoji:'⚛️', term:1, assess:'Extended writing · Term 1, Week 10 (8 April)',
+   {name:'Atomic Structure and Chemical Bonding', intro:'In this topic you will see how evidence changed our model of the atom, build atoms from protons, neutrons and electrons, and use electron shells to explain how atoms form ionic and covalent bonds. You will name compounds and write their formulas.', subj:'Chemistry', emoji:'atom', term:1, assess:'Extended writing · Term 1, Week 10 (8 April)',
     road:D('19dMzGcuFu4KTo82vDYL6NBZl9sK3tWyS'),
     lessons:[
      ['LF1','Atomic evidence and changing models',[r('s','Slides',GS('1imwaILahdwuQ8al8DPE2hOzimujM36wGJUTmMrfkrk4')), r('w','Mystery board worksheet',GD('1eeozniIYR1vQ4L2GyeF0iQoifZV4zmtw2sxDRrvzh1s'))]],
@@ -507,12 +610,12 @@ const YEARS = {
      ['LF4','Covalent bonds and molecular formulas',[r('s','Slides',GS('1hVIX_85iaEOnn9h16120SzUhjimrilRwaMHHxFfJjJ4')), r('w','Comparing models worksheet',GD('1UsKwf6Zxk9Yt92i5FRTqV_M1EvSBnN1OGc3AIUKL6Ws'))]],
      ['LF5','Names, formulas and scientific explanations',[r('s','Slides',GS('1UdbejiJ6_Sskpz9OMJ3jWOWHPhFUNEEJ3VT_ofN_e8Q'))]]
     ]},
-   {name:'Solar System', subj:'Earth & Space', emoji:'🪐', term:2, assess:'Extended writing · Term 2, Week 5'},
-   {name:'Forces, Motion and Solid Pressure', subj:'Physics', emoji:'🏋️', term:2, assess:'Practical write-up · Term 2, Week 8'},
-   {name:'Electricity and Circuits', subj:'Physics', emoji:'💡', term:3, assess:'Test · Term 3, Week 6'},
-   {name:'Cell Structure', subj:'Biology', emoji:'🔬', term:3, assess:'Extended writing · Term 3, Week 10'},
-   {name:'Disease and Immunity', subj:'Biology', emoji:'🛡️', term:4, assess:'Extended writing · Term 4, Week 4'},
-   {name:'Cell Processes', subj:'Biology', emoji:'🧬', term:4, assess:'Test · Term 4, Week 8'}
+   {name:'Solar System', subj:'Earth & Space', emoji:'planet', term:2, assess:'Extended writing · Term 2, Week 5'},
+   {name:'Forces, Motion and Solid Pressure', subj:'Physics', emoji:'dumbbell', term:2, assess:'Practical write-up · Term 2, Week 8'},
+   {name:'Electricity and Circuits', subj:'Physics', emoji:'bulb', term:3, assess:'Test · Term 3, Week 6'},
+   {name:'Cell Structure', subj:'Biology', emoji:'microscope', term:3, assess:'Extended writing · Term 3, Week 10'},
+   {name:'Disease and Immunity', subj:'Biology', emoji:'shield', term:4, assess:'Extended writing · Term 4, Week 4'},
+   {name:'Cell Processes', subj:'Biology', emoji:'dna', term:4, assess:'Test · Term 4, Week 8'}
   ],
   assessments:[
    ['Elements, Compounds and Periodic Table','Test','Term 1, Week 5','4 March'],
@@ -526,10 +629,10 @@ const YEARS = {
   ]
  },
  y10:{
-  name:'Year 10', emoji:'🔥',
+  name:'Year 10', emoji:'flame',
   info:{outline:D('1LADuaDq14Qq7gDhKHI4kEysl04G8DD-d'), calendar:D('1M0VlJiIi6urxoiOzBSNNkWEt1fdGOHcs'), journey:D('11ycO-WE4IQhdNf3YmgFDH8bGbzph5rxo')},
   topics:[
-   {name:'Chemical Reactions and Equations', intro:'In this topic you will write and balance equations and show that mass is conserved. You will investigate acids and bases, test for the gases produced in reactions, and explore combination, combustion, decomposition and neutralisation reactions. You will also plan and write up your own investigation.', subj:'Chemistry', emoji:'🔥', term:1, assess:'Practical write-up · Term 1, Week 6 (9 March)',
+   {name:'Chemical Reactions and Equations', intro:'In this topic you will write and balance equations and show that mass is conserved. You will investigate acids and bases, test for the gases produced in reactions, and explore combination, combustion, decomposition and neutralisation reactions. You will also plan and write up your own investigation.', subj:'Chemistry', emoji:'flame', term:1, assess:'Practical write-up · Term 1, Week 6 (9 March)',
     road:D('14VXkBKIrlz3o_bdLuh4UhzcGyF7uKhWE'),
     lessons:[
      ['LF1','Equations and conservation',[r('s','Slides',D('1dXq7GGBYGedaVC0WCKddh2rw9Ys5yCXD')), r('w','Reaction brief: balancing equations',D('1hxd92T6O65yp71VEgLKvlVzLEeGzJR1D')), r('p','Testing the mass claim',D('163ckCtz3rV6u8DaZbf6gZswwohsZgRe4'))]],
@@ -540,12 +643,12 @@ const YEARS = {
      ['LF5','Combustion and decomposition',[r('s','Slides',D('1bPKBUz3vqbBABHR_6QQ-CnfWg5nDR7GY')), r('p','Combustion practical evidence',D('10CdnbbLVzGWf7iO-kYSnaS9AhNsqbfL4'))]],
      ['LF6','Neutralisation',[r('s','Slides',D('1_yZIVbiYzdV1U0HDCIhIBghhPr0nomFV')), r('p','Drop-by-drop neutralisation results',D('1g9e55bqjZCG2CTITVYCwlVQ347n9f4C1'))]]
     ]},
-   {name:'Waves', subj:'Physics', emoji:'🌊', term:2, assess:'Extended writing · Term 2, Week 5'},
-   {name:'Determining Organism Traits', subj:'Biology', emoji:'🧬', term:2, assess:'Test · Term 2, Week 9'},
-   {name:'Nervous Control and Thermoregulation', subj:'Biology', emoji:'🧠', term:3, assess:'Practical write-up · Term 3, Week 4'},
-   {name:'Fluid Pressure and Buoyancy', subj:'Physics', emoji:'⚓', term:3, assess:'Test · Term 3, Week 10'},
-   {name:'Earth Systems, Water and Ecosystems', subj:'Earth & Space', emoji:'💧', term:4, assess:'Extended writing · Term 4, Week 6'},
-   {name:'Plate Tectonics', subj:'Earth & Space', emoji:'🌋', term:4, assess:'Extended writing · Term 4, Week 8'}
+   {name:'Waves', subj:'Physics', emoji:'wave', term:2, assess:'Extended writing · Term 2, Week 5'},
+   {name:'Determining Organism Traits', subj:'Biology', emoji:'dna', term:2, assess:'Test · Term 2, Week 9'},
+   {name:'Nervous Control and Thermoregulation', subj:'Biology', emoji:'brain', term:3, assess:'Practical write-up · Term 3, Week 4'},
+   {name:'Fluid Pressure and Buoyancy', subj:'Physics', emoji:'anchor', term:3, assess:'Test · Term 3, Week 10'},
+   {name:'Earth Systems, Water and Ecosystems', subj:'Earth & Space', emoji:'droplet', term:4, assess:'Extended writing · Term 4, Week 6'},
+   {name:'Plate Tectonics', subj:'Earth & Space', emoji:'volcano', term:4, assess:'Extended writing · Term 4, Week 8'}
   ],
   assessments:[
    ['Chemical Reactions and Equations','Practical write-up','Term 1, Week 6','9 March'],
@@ -568,11 +671,11 @@ function lessonHTML(l, color, prefix=''){
   return `<div class="lesson" style="--c:${color}">
     <div class="lnum">${esc(num)}</div>
     <div class="lbody"><b>${prefix}${esc(title)}</b>
-      <div class="res">${res.map(x => link(x.url, `${ICON[x.k]} ${esc(x.label)}`)).join('')}</div>
+      <div class="res">${res.map(x => link(x.url, `${ic(ICON[x.k])} ${esc(x.label)}`)).join('')}</div>
     </div></div>`;
 }
 
-const endIcon = a => a.startsWith('Test') ? '✏️' : a.startsWith('Practical') ? '🧪' : '📖';
+const endIcon = a => a.startsWith('Test') ? 'pen' : a.startsWith('Practical') ? 'flask' : 'book';
 const endText = a => a.startsWith('Test')
   ? 'A test with shorter and longer answer questions to check your knowledge, how you apply it and how you explain it.'
   : a.startsWith('Practical')
@@ -583,51 +686,53 @@ function buildYear(key){
   const Y = YEARS[key];
   const now = Y.topics.filter(t => t.term === 1);
   const later = Y.topics.filter(t => t.term !== 1);
-  let h = `<h2>${Y.emoji} ${Y.name} Science</h2>
-    <p class="lead">Open a topic to find your lesson slides, worksheets and practical sheets.</p>
+  let h = `<div class="hero-h"><h1>YEAR</h1><div class="line"><span class="orb"></span></div><h1>${key.slice(1)}</h1></div>
+    <div class="hero-meta xs muted fade"><span>${Y.name} Science · 2027</span><span>${now.length} topic${now.length===1?'':'s'} open now</span></div>
+    <p class="lead plain fade">Open a topic to find your lesson slides, worksheets and practical sheets.</p>
+    <div class="subhead"><h3>Your year at a glance</h3></div>
     <div class="grid g3">
-      <a class="card infocard" target="_blank" rel="noopener" href="${Y.info.journey}"><span class="ico">🗺️</span><div><b>Learning Journey</b><span>Your whole year on one page</span></div></a>
-      <a class="card infocard" target="_blank" rel="noopener" href="${Y.info.outline}"><span class="ico">📋</span><div><b>Course Outline</b><span>What you'll learn and how you're assessed</span></div></a>
-      <a class="card infocard" target="_blank" rel="noopener" href="${Y.info.calendar}"><span class="ico">📅</span><div><b>Course Calendar</b><span>Week-by-week plan with assessments</span></div></a>
-      <a class="card infocard" target="_blank" rel="noopener" href="https://stp-science.github.io/retrieval-starter-builder/student/?year=${key.slice(1)}"><span class="ico">🔁</span><div><b>Test Yourself</b><span>Retrieval practice questions with answers</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="${Y.info.journey}"><span class="ico">${ic('map')}</span><div><b>Learning Journey</b><span>Your whole year on one page</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="${Y.info.outline}"><span class="ico">${ic('clipboard')}</span><div><b>Course Outline</b><span>What you'll learn and how you're assessed</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="${Y.info.calendar}"><span class="ico">${ic('calendar')}</span><div><b>Course Calendar</b><span>Week-by-week plan with assessments</span></div></a>
+      <a class="card infocard" target="_blank" rel="noopener" href="https://stp-science.github.io/retrieval-starter-builder/student/?year=${key.slice(1)}"><span class="ico">${ic('repeat')}</span><div><b>Test Yourself</b><span>Retrieval practice questions with answers</span></div></a>
     </div>
 
-    <div class="subhead"><h3>Term 1 topics</h3><span class="pill now">AVAILABLE NOW</span></div>`;
+    <div class="subhead"><h3>Term 1 topics</h3><span class="pill now">Available now</span></div>`;
 
   now.forEach((t, i) => {
     const c = SUBJ[t.subj].c;
     h += `<details class="topic" style="--c:${c}" ${i===0?'open':''}>
-      <summary><span class="emoji">${t.emoji}</span>
-        <div class="tt"><h4>${esc(t.name)}</h4><div class="meta">📝 ${esc(t.assess)}</div></div>
-        <span class="subj">${t.subj}</span><span class="chev">▶</span></summary>
+      <summary><span class="emoji">${ic(t.emoji)}</span>
+        <div class="tt"><h4>${esc(t.name)}</h4><div class="meta">${esc(t.assess)}</div></div>
+        <span class="subj">${t.subj}</span><span class="chev">open</span></summary>
       <div class="tbody">
         <p class="intro">${esc(t.intro||'')}</p>
-        <div class="topbtns"><a class="btn primary" target="_blank" rel="noopener" href="${t.road}">🗺️ Topic Road Map</a></div>
+        <div class="topbtns"><a class="btn primary" target="_blank" rel="noopener" href="${t.road}">${ic('map')} Topic Road Map</a></div>
         <div class="steps">
-          <div><b>🧠 Mid-topic quiz</b>About halfway through you'll do a short, low-pressure 15-question quiz. It shows what you remember and what to review.</div>
-          <div><b>${endIcon(t.assess)} End of topic</b>${endText(t.assess)}</div>
-          <div><b>💬 Feedback lesson</b>After the assessment you'll go over strengths and tricky bits, choose your next steps and improve your work.</div>
+          <div><b>${ic('brain')} Mid-topic quiz</b>About halfway through you'll do a short, low-pressure 15-question quiz. It shows what you remember and what to review.</div>
+          <div><b>${ic(endIcon(t.assess))} End of topic</b>${endText(t.assess)}</div>
+          <div><b>${ic('chat')} Feedback lesson</b>After the assessment you'll go over strengths and tricky bits, choose your next steps and improve your work.</div>
         </div>
         <h5 class="lh">Lessons</h5>
         <div class="lessons">${t.lessons.map(l => lessonHTML(l, c)).join('')}</div>
       </div></details>`;
   });
 
-  h += `<div class="subhead"><h3>Later in the year</h3><span class="pill soon">COMING SOON</span></div>`;
+  h += `<div class="subhead"><h3>Later in the year</h3><span class="pill soon">Coming soon</span></div>`;
   later.forEach(t => {
-    h += `<div class="topic locked" style="--c:#c5ccd8">
-      <summary><span class="emoji">${t.emoji}</span>
-        <div class="tt"><h4>${esc(t.name)} ${t.optional?'<span class="pill opt">IF TIME ALLOWS</span>':''}</h4>
+    h += `<div class="topic locked" style="--c:#9aa0a8">
+      <summary><span class="emoji">${ic(t.emoji)}</span>
+        <div class="tt"><h4>${esc(t.name)} ${t.optional?'<span class="pill opt">If time allows</span>':''}</h4>
         <div class="meta">${t.subj} · Term ${t.term} · ${esc(t.assess)}</div></div>
-        <span class="lockmsg">🔒 Coming soon</span></summary></div>`;
+        <span class="lockmsg">${ic('lock')} Coming soon</span></summary></div>`;
   });
 
   h += `<div class="subhead"><h3>Assessment dates</h3></div>
-    <div class="card tablewrap"><table class="assess">
+    <div class="tablewrap"><table class="assess">
       <tr><th>Topic</th><th>Assessment</th><th>When</th><th>Date</th></tr>
       ${Y.assessments.map(a => `<tr class="${a[2].startsWith('Term 1')?'t1':''}"><td>${esc(a[0])}</td><td>${esc(a[1])}</td><td>${esc(a[2])}</td><td>${esc(a[3])}</td></tr>`).join('')}
     </table>
-    <p class="lead" style="margin:12px 0 0;font-size:.9rem">Dates are provisional. Your teacher will confirm them. Work is due by 4pm on the due date.</p></div>`;
+    <p class="lead plain" style="margin:14px 0 0;font-size:14px">Dates are provisional. Your teacher will confirm them. Work is due by 4pm on the due date.</p></div>`;
 
   document.getElementById('m-' + key).innerHTML = h;
 }
@@ -636,8 +741,8 @@ Object.keys(YEARS).forEach(buildYear);
 /* ---------- Home: term summary ---------- */
 document.getElementById('termsummary').innerHTML = Object.entries(YEARS).map(([k, Y]) => {
   const t1 = Y.topics.filter(t => t.term === 1);
-  return `<a class="card infocard" href="#${k}"><span class="ico">${Y.emoji}</span><div><b>${Y.name}</b>
-    <span>${t1.map(t => esc(t.name)).join(' · ')}</span></div></a>`;
+  return `<a class="sched-row" href="#${k}"><b>${ic(Y.emoji)} ${Y.name}</b>
+    <p>${t1.map(t => esc(t.name)).join(' · ')}</p><span class="go xs">Open ${ic('arrow')}</span></a>`;
 }).join('');
 
 /* ---------- Search ---------- */
@@ -653,8 +758,24 @@ q.addEventListener('input', () => {
   const hits = INDEX.filter(e => words.every(w => e.text.includes(w))).slice(0, 12);
   out.innerHTML = hits.length
     ? hits.map(e => lessonHTML(e.l, SUBJ[e.t.subj].c, `${e.Y.name} · ${e.t.name}: `)).join('')
-    : `<div class="card">No matches yet. Try a different word.</div>`;
+    : `<div class="lesson"><div class="lbody">No matches yet. Try a different word.</div></div>`;
 });
+
+/* ---------- Clock (school time) + greeting ---------- */
+const fmt = new Intl.DateTimeFormat('en-NZ', {hour:'numeric', minute:'2-digit', timeZone:'Pacific/Auckland'});
+const hourNZ = () => Number(new Intl.DateTimeFormat('en-NZ', {hour:'numeric', hourCycle:'h23', timeZone:'Pacific/Auckland'}).format(new Date()));
+function clock(){
+  document.getElementById('clock').textContent = fmt.format(new Date());
+  const h = hourNZ();
+  document.getElementById('greet').textContent =
+    h < 5 ? 'Still up? Get some sleep, scientist' : h < 12 ? 'Mōrena, scientists' : h < 17 ? 'Kia ora, scientists' : 'Evening study time';
+}
+clock(); setInterval(clock, 15000);
+
+/* ---------- Mobile menu ---------- */
+const mb = document.getElementById('menuBtn');
+const setMenu = open => { document.body.classList.toggle('mm-open', open); mb.textContent = open ? 'Close' : 'Menu'; mb.setAttribute('aria-expanded', open); };
+mb.addEventListener('click', () => setMenu(!document.body.classList.contains('mm-open')));
 
 /* ---------- Simple page routing ---------- */
 function show(){
@@ -662,9 +783,11 @@ function show(){
   const id = document.getElementById('p-' + p) ? p : 'home';
   document.querySelectorAll('section.page').forEach(s => s.classList.toggle('show', s.id === 'p-' + id));
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.p === id));
+  setMenu(false);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', show);
+document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 show();
 </script>
 </body>
